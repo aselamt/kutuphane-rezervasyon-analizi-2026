@@ -335,7 +335,7 @@ footer {
   <div class="hero" id="ozet">
     <div class="hero-badge">📊 16 Ocak – 2 Aralık 2026 • 297 Excel Dosyası • KVKK Uyumlu Anonim Rapor</div>
     <h1>Kütüphane Koltuk Rezervasyonları<br>Kapsamlı Veri Analizi Raporu</h1>
-    <p>Mümine Şeremet Uyumayan (MŞU), Mimar Sinan (MS) ve Dr. Sadık Ahmet (SA) kütüphanelerindeki <b>476.793</b> tekilleştirilmiş rezervasyon kaydının; zaman serisi, kapasite/koltuk kullanımı, seans ve gece alışkanlıkları, iptal/no-show/ceza dinamikleri, üye sadakati, kohort tutunması ve demografi boyutlarında uçtan uca analizi.</p>
+    <p>Mümine Şeremet Uyumayan (MŞU), Mimar Sinan (MS) ve Dr. Sadık Ahmet (SA) kütüphanelerindeki <b>476.793</b> tekilleştirilmiş rezervasyon kaydının; zaman serisi, kapasite/koltuk kullanımı, seans ve gece alışkanlıkları, iptal/gelmeme/ceza dinamikleri, üye sadakati, kohort tutunması ve demografi boyutlarında uçtan uca analizi.</p>
     <div class="hero-meta">
       <span>🏛️ <b>3</b> Kütüphane • <b>9</b> Salon • <b>610</b> Koltuk</span>
       <span>🧹 <b>480.564</b> ham satırdan <b>3.771</b> mükerrer kayıt temizlendi</span>
@@ -358,7 +358,7 @@ footer {
     </div>
     <div class="insight-box green">
       <div class="ib-title">🌙 Gece Seansları En Disiplinli Dilim</div>
-      <p class="ib-text">MŞU'daki 00:00–07:00 gece seansları <b>%80,8</b> ile en yüksek gerçekleşme ve <b>%5,2</b> ile en düşük no-show oranına sahip (%76,6 erkek ağırlıklı).</p>
+      <p class="ib-text">MŞU'daki 00:00–07:00 gece seansları <b>%80,8</b> ile en yüksek gerçekleşme ve <b>%5,2</b> ile en düşük gelmeme oranına sahip (%76,6 erkek ağırlıklı).</p>
     </div>
   </div>
 
@@ -415,8 +415,8 @@ footer {
         <div class="chart-box"><canvas id="monthlyChart"></canvas></div>
       </div>
       <div class="card">
-        <h3>Haftanın Günlerine Göre Yoğunluk & No-Show</h3>
-        <p class="card-sub">Salı en yoğun gün (1.093 kişi); hafta sonu katılım düşerken no-show %11,7'ye çıkıyor</p>
+        <h3>Haftanın Günlerine Göre Yoğunluk & Gelmeme</h3>
+        <p class="card-sub">Salı en yoğun gün (1.093 kişi); hafta sonu katılım düşerken gelmeme oranı %11,7'ye çıkıyor</p>
         <div class="chart-box"><canvas id="dowChart"></canvas></div>
       </div>
     </div>
@@ -458,14 +458,14 @@ footer {
     <div class="sec-head">
       <div>
         <h2>3. Seans Dilimleri, Gece (Uyumayan) Kullanımı ve Giriş Zamanlaması</h2>
-        <p>Sabah, öğleden sonra, akşam ve gece seanslarının katılım, no-show, cinsiyet kırılımı ile aynı gün çoklu seans maratonları.</p>
+        <p>Sabah, öğleden sonra, akşam ve gece seanslarının katılım, gelmeme, cinsiyet kırılımı ile aynı gün çoklu seans maratonları.</p>
       </div>
     </div>
 
     <div class="grid-2">
       <div class="card">
-        <h3>Seans Dilimine Göre Katılım, No-Show ve Kadın Oranı</h3>
-        <p class="card-sub">Sabah seansında no-show %12,5 ile zirvede; gece seansında %5,2 ile dip seviyede</p>
+        <h3>Seans Dilimine Göre Katılım, Gelmeme ve Kadın Oranı</h3>
+        <p class="card-sub">Sabah seansında gelmeme %12,5 ile zirvede; gece seansında %5,2 ile dip seviyede</p>
         <div class="chart-box"><canvas id="bucketChart"></canvas></div>
       </div>
       <div class="card">
@@ -495,15 +495,15 @@ footer {
   <section id="iptal">
     <div class="sec-head">
       <div>
-        <h2>4. İptal, Gelmeme (No-Show) ve Ceza Dinamikleri</h2>
-        <p>Ön rezervasyon süresinin (lead time) iptal ve no-show'a çarpıcı etkisi, kronik cezalılar (Pareto) ve personel iptal nedenleri.</p>
+        <h2>4. İptal, Gelmeme (Geç Kalma) ve Ceza Dinamikleri</h2>
+        <p>Ön rezervasyon süresinin iptal ve gelmeme oranına çarpıcı etkisi, kronik cezalılar (Pareto) ve personel iptal nedenleri.</p>
       </div>
     </div>
 
     <div class="grid-2">
       <div class="card">
         <h3>Ön Rezervasyon Süresi Etkisi: Aynı Gün vs 1 Gün Önce</h3>
-        <p class="card-sub">1 gün önceden alınan rezervasyonların %37'si gerçekleşmiyor (iptal + no-show); aynı gün alınanlarda bu oran %24.</p>
+        <p class="card-sub">1 gün önceden alınan rezervasyonların %37'si gerçekleşmiyor (iptal + gelmeme); aynı gün alınanlarda bu oran %24.</p>
         <div class="chart-box"><canvas id="leadTimeChart"></canvas></div>
       </div>
       <div class="card">
@@ -622,11 +622,11 @@ footer {
           <div class="rec-title"><span class="rec-num">1</span>1 Gün Önceden Alınan Rezervasyonlara Hatırlatma & Onay</div>
           <span class="pill pill-rose">Yüksek Etki</span>
         </div>
-        <p class="rec-body">1 gün önceden alınan 225.637 rezervasyonun <b>%37'si</b> (24,1% iptal + 11,9% no-show) gerçekleşmiyor. Seans başlangıcından 2 saat önce SMS/mobil "Gelecek misiniz? Tek tıkla iptal et" bildirimiyle yıllık ~10.000+ boş kalan koltuk erken serbest bırakılıp bekleyen üyelere kazandırılabilir.</p>
+        <p class="rec-body">1 gün önceden alınan 225.637 rezervasyonun <b>%37'si</b> (%24,1 iptal + %11,9 gelmeme) gerçekleşmiyor. Seans başlangıcından 2 saat önce SMS/mobil "Gelecek misiniz? Tek tıkla iptal et" bildirimiyle yıllık ~10.000+ boş kalan koltuk erken serbest bırakılıp bekleyen üyelere kazandırılabilir.</p>
       </div>
       <div class="rec-card">
         <div class="rec-head">
-          <div class="rec-title"><span class="rec-num">2</span>Kademeli Ceza Politikası (Kronik No-Show'lara Özel)</div>
+          <div class="rec-title"><span class="rec-num">2</span>Kademeli Ceza Politikası (Sık Gelmeyenlere Özel)</div>
           <span class="pill pill-amber">Operasyonel</span>
         </div>
         <p class="rec-body">Mevcut sabit <b>1 günlük ceza</b> ilk kez hata yapanları caydırıyor ama <b>11+ ceza alan 904 kronik üye</b> toplam cezaların büyük kısmını üretmeye devam ediyor (en üst %10 = cezaların %39,2'si). İlk ihlalde 1 gün, 30 gün içinde 3. ihlalde 3 gün, 5. ihlalde 7 gün kademeli yaptırım uygulanmalı.</p>
@@ -643,7 +643,7 @@ footer {
           <div class="rec-title"><span class="rec-num">4</span>Sabah Seanslarına Esnek Giriş & Dinamik Koltuk Serbestleştirme</div>
           <span class="pill pill-orange">Verimlilik</span>
         </div>
-        <p class="rec-body">Sabah seansları <b>%12,5 no-show</b> ile günün en sorunlu dilimi. Öte yandan oturumların <b>%35,5'i</b> seans başladıktan sonra anlık rezervasyonla doluyor. Sabah seanslarında gelmeyenlerin koltuklarının 20–30 dk içinde otomatik serbest kalması anlık talebi doğrudan karşılar.</p>
+        <p class="rec-body">Sabah seansları <b>%12,5 gelmeme</b> ile günün en sorunlu dilimi. Öte yandan oturumların <b>%35,5'i</b> seans başladıktan sonra anlık rezervasyonla doluyor. Sabah seanslarında gelmeyenlerin koltuklarının 20–30 dk içinde otomatik serbest kalması anlık talebi doğrudan karşılar.</p>
       </div>
       <div class="rec-card">
         <div class="rec-head">
@@ -657,7 +657,7 @@ footer {
           <div class="rec-title"><span class="rec-num">6</span>Müdavim Programı & Gece Seansı Çeşitlendirme</div>
           <span class="pill pill-green">Deneyim</span>
         </div>
-        <p class="rec-body"><b>2.025 müdavim</b> tüm hacmin %49'unu oluşturuyor; bu kitleye "sıfır no-show" rozeti karşılığı erken rezervasyon önceliği verilebilir. Ayrıca %80,8 katılımla en disiplinli dilim olan gece seansı, sınav dönemlerinde (Nisan–Haziran, Ekim–Kasım) MS veya SA'da da pilot olarak test edilebilir.</p>
+        <p class="rec-body"><b>2.025 müdavim</b> tüm hacmin %49'unu oluşturuyor; bu kitleye "sıfır ihlal / tam katılım" rozeti karşılığı erken rezervasyon önceliği verilebilir. Ayrıca %80,8 katılımla en disiplinli dilim olan gece seansı, sınav dönemlerinde (Nisan–Haziran, Ekim–Kasım) MS veya SA'da da pilot olarak test edilebilir.</p>
       </div>
     </div>
   </section>
@@ -754,7 +754,7 @@ document.getElementById('funnelBox').innerHTML = funnelItems.map(it => `
 
 // Quick Facts
 const qf = [
-  ['İptaller Hariç Efektif No-Show', `%${fmtDec(ov.effective_noshow_rate_excl_cancel)}`, 'İptal edilmeyen her ~8 rezervasyondan 1\'i gelmiyor'],
+  ['İptaller Hariç Efektif Gelmeme', `%${fmtDec(ov.effective_noshow_rate_excl_cancel)}`, 'İptal edilmeyen her ~8 rezervasyondan 1\'i gelmiyor'],
   ['Aynı Gün Çoklu Seans (Maraton)', `%${fmtDec(DATA.multi_session_day.multi_session_pct)}`, `${fmt(DATA.multi_session_day.users_with_marathon_days)} üye aynı gün 2+ seansa katılmış`],
   ['En Yüksek Günlük Rezervasyon', fmt(ov.peak_day_res_count), `${fmtDate(ov.peak_day_res_date)} tarihinde kaydedildi`],
   ['En Uzun Kesintisiz Seri', `${DATA.loyalty.max_streak_days} gün`, `30+ gün kesintisiz gelen ${DATA.loyalty.users_with_30plus_streak} üye var`],
@@ -934,7 +934,7 @@ function drawTS() {
       return `<div class="r"><span><span class="sw" style="background:${s.color}"></span>${s.short}</span><b>${fmt(v)}</b></div>`;
     }).join('');
     rowsHtml += `<div class="r t"><span>Toplam (${metricLbl})</span><b>${fmt(d[tsState.metric].tot)}</b></div>`;
-    rowsHtml += `<div class="r" style="font-size:11.5px;color:var(--text-3);"><span>İptal / No-Show</span><span>${fmt(d.cn)} / ${fmt(d.ns)}</span></div>`;
+    rowsHtml += `<div class="r" style="font-size:11.5px;color:var(--text-3);"><span>İptal / Gelmeme</span><span>${fmt(d.cn)} / ${fmt(d.ns)}</span></div>`;
     tip.innerHTML = `<div class="d">${fmtDate(d.iso)} (${GUN[d.date.getDay()]})</div>${rowsHtml}`;
     tip.style.display = 'block';
     const tx = Math.min(window.innerWidth - 245, e.clientX + 16);
@@ -994,7 +994,7 @@ charts.push(new Chart(document.getElementById('dowChart'), {
     labels: dow.map(d => d.name),
     datasets: [
       { label: 'Ort. Günlük Ziyaretçi', data: dow.map(d => d.avg_daily_visitors), backgroundColor: dow.map(d => d.dow >= 5 ? 'rgba(37,99,235,0.45)' : C.msu), borderRadius: 6 },
-      { label: 'No-Show Oranı (%)', data: dow.map(d => d.noshow_rate), type: 'line', yAxisID: 'y1', borderColor: C.rose, backgroundColor: C.rose, tension: 0.25, pointRadius: 4, borderWidth: 2.5 }
+      { label: 'Gelmeme Oranı (%)', data: dow.map(d => d.noshow_rate), type: 'line', yAxisID: 'y1', borderColor: C.rose, backgroundColor: C.rose, tension: 0.25, pointRadius: 4, borderWidth: 2.5 }
     ]
   },
   options: {
@@ -1002,7 +1002,7 @@ charts.push(new Chart(document.getElementById('dowChart'), {
     interaction: { mode: 'index', intersect: false },
     scales: {
       y: { min: 700, title: { display: true, text: 'Ort. Ziyaretçi / Gün' } },
-      y1: { position: 'right', min: 7, max: 14, grid: { drawOnChartArea: false }, title: { display: true, text: 'No-Show (%)' } }
+      y1: { position: 'right', min: 7, max: 14, grid: { drawOnChartArea: false }, title: { display: true, text: 'Gelmeme (%)' } }
     }
   }
 }));
@@ -1031,7 +1031,7 @@ document.getElementById('libCards').innerHTML = DATA.libraries.map(l => `
         <div style="font-size:11px;color:var(--text-3);">${fmtDate(l.peak_date)}</div>
       </div>
       <div style="background:var(--surface-2);padding:10px;border-radius:9px;">
-        <div style="font-size:11.5px;color:var(--text-3);">Katılım / No-Show</div>
+        <div style="font-size:11.5px;color:var(--text-3);">Katılım / Gelmeme</div>
         <div class="num" style="font-size:16px;font-weight:800;">%${fmtDec(l.attendance_rate)} / %${fmtDec(l.noshow_rate)}</div>
         <div style="font-size:11px;color:var(--text-3);">Kadın: %${fmtDec(l.female_pct)}</div>
       </div>
@@ -1043,7 +1043,7 @@ document.getElementById('libCards').innerHTML = DATA.libraries.map(l => `
 document.getElementById('hallTable').innerHTML = `
   <thead>
     <tr>
-      <th>Salon</th><th>Kütüphane</th><th>Koltuk</th><th>Rezervasyon</th><th>Katılım</th><th>No-Show</th><th>Ort. Doluluk</th><th>Zirve Doluluk</th><th>En Popüler Koltuk</th>
+      <th>Salon</th><th>Kütüphane</th><th>Koltuk</th><th>Rezervasyon</th><th>Katılım</th><th>Gelmeme</th><th>Ort. Doluluk</th><th>Zirve Doluluk</th><th>En Popüler Koltuk</th>
     </tr>
   </thead>
   <tbody>
@@ -1114,7 +1114,7 @@ charts.push(new Chart(document.getElementById('bucketChart'), {
     labels: sb.map(x => x.bucket.split(' (')[0]),
     datasets: [
       { label: 'Katılım (%)', data: sb.map(x => x.attendance_rate), backgroundColor: C.sa, borderRadius: 5 },
-      { label: 'No-Show (%)', data: sb.map(x => x.noshow_rate), backgroundColor: C.rose, borderRadius: 5 },
+      { label: 'Gelmeme (%)', data: sb.map(x => x.noshow_rate), backgroundColor: C.rose, borderRadius: 5 },
       { label: 'Kadın Oranı (%)', data: sb.map(x => x.female_pct), backgroundColor: C.violet, borderRadius: 5 },
     ]
   },
@@ -1156,7 +1156,7 @@ charts.push(new Chart(document.getElementById('checkinChart'), {
 
 // 12. TOP SESSIONS TABLE
 document.getElementById('topSessionsTable').innerHTML = `
-  <thead><tr><th>Seans</th><th>Süre</th><th>Rezervasyon</th><th>Katılım</th><th>No-Show</th></tr></thead>
+  <thead><tr><th>Seans</th><th>Süre</th><th>Rezervasyon</th><th>Katılım</th><th>Gelmeme</th></tr></thead>
   <tbody>
     ${DATA.top_sessions.slice(0, 10).map(s => `
       <tr>
@@ -1179,7 +1179,7 @@ charts.push(new Chart(document.getElementById('leadTimeChart'), {
     datasets: [
       { label: 'Katılım (%)', data: lt.map(x => x.attendance_rate), backgroundColor: C.sa, borderRadius: 6 },
       { label: 'Üye İptali (%)', data: lt.map(x => x.cancel_rate), backgroundColor: C.amber, borderRadius: 6 },
-      { label: 'No-Show (%)', data: lt.map(x => x.noshow_rate), backgroundColor: C.rose, borderRadius: 6 },
+      { label: 'Gelmeme (%)', data: lt.map(x => x.noshow_rate), backgroundColor: C.rose, borderRadius: 6 },
     ]
   },
   options: {
@@ -1208,7 +1208,7 @@ const pen = DATA.penalties;
 const pItems = [
   ['En Az 1 Ceza Alan Üye Oranı', `%${fmtDec(pen.pct_of_all_users_penalized)}`, `${fmt(pen.unique_penalized_users)} üye yıl içinde en az 1 kez ceza aldı`],
   ['İlk Ceza Sonrası Geri Dönüş', `%${fmtDec(pen.return_rate_after_first_penalty)}`, `Cezalıların ${fmt(pen.users_returned_after_first_penalty)}'i rezervasyon yapmaya devam etti`],
-  ['Ceza Sonrası Tekrar No-Show', `%${fmtDec(pen.post_penalty_noshow_rate)}`, 'Sabit 1 günlük ceza tekrarlayan no-show\'u tek başına sıfırlamıyor'],
+  ['Ceza Sonrası Tekrar Gelmeme', `%${fmtDec(pen.post_penalty_noshow_rate)}`, 'Sabit 1 günlük ceza tekrarlayan gelmemeyi tek başına sıfırlamıyor'],
   ['Ceza Süresi Standardı', '1 Gün (%97,3)', '47.952 ceza ertesi gün sonuna kadar, 1.325 ceza aynı gün sonuna kadar'],
   ['Kronik Ceza Yoğunlaşması', `%${fmtDec(pen.top10pct_penalized_users_share_of_penalties)}`, `En çok ceza alan %10'luk kesim cezaların ~%40'ını oluşturuyor (rekor: ${pen.max_penalties_single_user})`],
 ];
@@ -1356,7 +1356,7 @@ const gb = DATA.demographics.gender_behavior;
 charts.push(new Chart(document.getElementById('genderBehChart'), {
   type: 'bar',
   data: {
-    labels: ['Katılım (%)', 'Üye İptali (%)', 'No-Show (%)'],
+    labels: ['Katılım (%)', 'Üye İptali (%)', 'Gelmeme (%)'],
     datasets: [
       { label: 'Kadın', data: [gb[0].attendance_rate, gb[0].cancel_rate, gb[0].noshow_rate], backgroundColor: '#ec4899', borderRadius: 5 },
       { label: 'Erkek', data: [gb[1].attendance_rate, gb[1].cancel_rate, gb[1].noshow_rate], backgroundColor: C.msu, borderRadius: 5 },
