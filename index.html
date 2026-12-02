@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kütüphane Rezervasyonları 2026 — Kapsamlı Veri Analizi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --text: #0f172a;
+  --text-2: #475569;
+  --text-3: #64748b;
+  --border: #e2e8f0;
+  --border-2: #cbd5e1;
+  --msu: #2563eb;
+  --msu-soft: rgba(37, 99, 235, 0.12);
+  --ms: #ea580c;
+  --ms-soft: rgba(234, 88, 12, 0.12);
+  --sa: #059669;
+  --sa-soft: rgba(5, 150, 105, 0.12);
+  --rose: #e11d48;
+  --rose-soft: rgba(225, 29, 72, 0.12);
+  --amber: #d97706;
+  --amber-soft: rgba(217, 119, 6, 0.12);
+  --violet: #7c3aed;
+  --violet-soft: rgba(124, 58, 237, 0.12);
+  --weekend: rgba(15, 23, 42, 0.04);
+  --shadow: 0 1px 3px rgba(15,23,42,.05), 0 1px 2px rgba(15,23,42,.03);
+  --shadow-lg: 0 10px 30px -10px rgba(15,23,42,.12);
+  --radius: 14px;
+}
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-2: #1e293b;
+  --text: #f8fafc;
+  --text-2: #cbd5e1;
+  --text-3: #94a3b8;
+  --border: #1e293b;
+  --border-2: #334155;
+  --msu: #3b82f6;
+  --msu-soft: rgba(59, 130, 246, 0.18);
+  --ms: #f97316;
+  --ms-soft: rgba(249, 115, 22, 0.18);
+  --sa: #10b981;
+  --sa-soft: rgba(16, 185, 129, 0.18);
+  --rose: #fb7185;
+  --rose-soft: rgba(251, 113, 133, 0.18);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.18);
+  --violet: #a78bfa;
+  --violet-soft: rgba(167, 139, 250, 0.18);
+  --weekend: rgba(255, 255, 255, 0.04);
+  --shadow: 0 1px 3px rgba(0,0,0,.3);
+  --shadow-lg: 0 12px 32px -10px rgba(0,0,0,.55);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14.5px;
+  -webkit-font-smoothing: antialiased;
+}
+.mono, .num { font-variant-numeric: tabular-nums; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+/* Sticky Navbar */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1320px; margin: 0 auto; padding: 10px 24px;
+  display: flex; align-items: center; gap: 16px; justify-content: space-between;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 15px;
+  letter-spacing: -0.02em; white-space: nowrap;
+}
+.brand-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--msu), var(--sa));
+  box-shadow: 0 0 0 4px var(--msu-soft);
+}
+.nav-links {
+  display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a {
+  text-decoration: none; color: var(--text-2); font-size: 13px; font-weight: 500;
+  padding: 6px 11px; border-radius: 8px; white-space: nowrap; transition: .15s;
+}
+.nav-links a:hover { background: var(--surface-2); color: var(--text); }
+.top-actions { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+.icon-btn {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  border-radius: 8px; padding: 6px 11px; font: inherit; font-size: 12.5px; font-weight: 500;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: .15s;
+}
+.icon-btn:hover { background: var(--surface-2); border-color: var(--border-2); }
+
+/* Container & Hero */
+.container { max-width: 1320px; margin: 0 auto; padding: 28px 24px 80px; }
+.hero {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--msu) 9%, var(--surface)), color-mix(in srgb, var(--sa) 7%, var(--surface)));
+  border: 1px solid var(--border); border-radius: 20px; padding: 32px 36px; margin-bottom: 24px;
+  position: relative; overflow: hidden;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+  padding: 5px 13px; font-size: 12px; font-weight: 600; color: var(--text-2); margin-bottom: 14px;
+}
+.hero h1 {
+  margin: 0 0 10px; font-size: clamp(24px, 3vw, 34px); font-weight: 800;
+  letter-spacing: -0.03em; line-height: 1.18;
+}
+.hero p { margin: 0; max-width: 820px; color: var(--text-2); font-size: 15px; }
+.hero-meta {
+  display: flex; flex-wrap: wrap; gap: 18px; margin-top: 18px; font-size: 12.5px; color: var(--text-3);
+}
+.hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 28px;
+}
+.kpi {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px 20px; box-shadow: var(--shadow); transition: transform .15s, border-color .15s;
+}
+.kpi:hover { transform: translateY(-2px); border-color: var(--border-2); }
+.kpi-label { font-size: 12.5px; font-weight: 600; color: var(--text-3); display: flex; justify-content: space-between; align-items: center; }
+.kpi-val { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; margin: 6px 0 4px; line-height: 1.1; }
+.kpi-sub { font-size: 12.5px; color: var(--text-2); }
+.pill {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 600;
+}
+.pill-blue { background: var(--msu-soft); color: var(--msu); }
+.pill-green { background: var(--sa-soft); color: var(--sa); }
+.pill-orange { background: var(--ms-soft); color: var(--ms); }
+.pill-rose { background: var(--rose-soft); color: var(--rose); }
+.pill-amber { background: var(--amber-soft); color: var(--amber); }
+.pill-violet { background: var(--violet-soft); color: var(--violet); }
+
+/* Sections */
+section { margin-top: 42px; scroll-margin-top: 72px; }
+.sec-head { margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.sec-head h2 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.025em; }
+.sec-head p { margin: 4px 0 0; color: var(--text-2); font-size: 14px; max-width: 780px; }
+
+/* Cards & Grids */
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 20px 22px; box-shadow: var(--shadow);
+}
+.card h3 { margin: 0 0 4px; font-size: 15.5px; font-weight: 700; letter-spacing: -0.015em; }
+.card .card-sub { margin: 0 0 16px; font-size: 12.5px; color: var(--text-3); }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.grid-2-1 { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; }
+.grid-1-2 { display: grid; grid-template-columns: 1fr 1.55fr; gap: 16px; }
+.mt-16 { margin-top: 16px; }
+
+/* Callout / Key Insight Box */
+.insight-strip {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 24px;
+}
+.insight-box {
+  background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--msu);
+  border-radius: 12px; padding: 15px 18px; box-shadow: var(--shadow);
+}
+.insight-box.orange { border-left-color: var(--ms); }
+.insight-box.green { border-left-color: var(--sa); }
+.insight-box.rose { border-left-color: var(--rose); }
+.insight-box.violet { border-left-color: var(--violet); }
+.insight-box .ib-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+.insight-box .ib-text { font-size: 13px; color: var(--text-2); margin: 0; }
+
+/* Controls & Segmented buttons */
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+.seg {
+  display: inline-flex; border: 1px solid var(--border); border-radius: 9px;
+  overflow: hidden; background: var(--surface-2); padding: 2px;
+}
+.seg button {
+  border: 0; background: transparent; color: var(--text-2); padding: 5px 12px;
+  font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; border-radius: 7px; transition: .15s;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.08);
+}
+.legend-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.legend-pills button {
+  display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); border-radius: 999px; padding: 5px 12px;
+  font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: .15s;
+}
+.legend-pills button[aria-pressed="false"] { opacity: 0.4; }
+.sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+/* SVG Time Series */
+.svg-wrap { position: relative; width: 100%; }
+#ts-svg { display: block; width: 100%; height: auto; overflow: visible; }
+#ts-svg .tick text { fill: var(--text-3); font-size: 11px; font-variant-numeric: tabular-nums; }
+.tip {
+  position: fixed; pointer-events: none; background: var(--surface); border: 1px solid var(--border-2);
+  border-radius: 10px; padding: 10px 13px; box-shadow: var(--shadow-lg); font-size: 12.5px;
+  min-width: 215px; display: none; z-index: 100;
+}
+.tip .d { font-weight: 700; margin-bottom: 6px; border-bottom: 1px solid var(--border); padding-bottom: 5px; }
+.tip .r { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 2px 0; }
+.tip .r span:first-child { display: flex; align-items: center; gap: 7px; color: var(--text-2); }
+.tip .t { border-top: 1px solid var(--border); margin-top: 6px; padding-top: 5px; font-weight: 700; }
+
+/* Events Timeline */
+.events-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 16px; }
+.ev-card {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 12px 14px;
+}
+.ev-date { font-size: 11.5px; font-weight: 700; color: var(--text-3); margin-bottom: 4px; display: flex; justify-content: space-between; }
+.ev-title { font-size: 13.5px; font-weight: 700; margin-bottom: 4px; }
+.ev-desc { font-size: 12.5px; color: var(--text-2); margin: 0; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 9px 12px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { background: var(--surface-2); font-weight: 700; color: var(--text-2); font-size: 12px; }
+tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: color-mix(in srgb, var(--msu) 4%, transparent); }
+
+/* Progress bar */
+.bar-bg { width: 100%; min-width: 70px; height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; }
+.bar-fill { height: 100%; border-radius: 999px; }
+
+/* Funnel */
+.funnel-row { display: grid; grid-template-columns: 190px 1fr 120px; gap: 12px; align-items: center; margin-bottom: 10px; }
+.funnel-track { height: 26px; background: var(--surface-2); border-radius: 8px; overflow: hidden; position: relative; }
+.funnel-bar { height: 100%; border-radius: 8px; display: flex; align-items: center; padding-left: 10px; color: #fff; font-size: 12px; font-weight: 700; min-width: 2px; }
+
+/* Cohort Heatmap */
+.hm-table th, .hm-table td { text-align: center; padding: 6px 8px; font-size: 12px; }
+.hm-table td:first-child, .hm-table th:first-child { text-align: left; font-weight: 700; }
+.hm-cell { border-radius: 5px; font-weight: 600; }
+
+/* Spillover Spotlight */
+.spill-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.spill-stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.spill-stat .k { font-size: 12px; color: var(--text-3); font-weight: 600; }
+.spill-stat .v { font-size: 22px; font-weight: 800; margin-top: 3px; }
+.spill-stat .s { font-size: 12px; color: var(--text-2); margin-top: 2px; }
+
+/* Chart containers */
+.chart-box { position: relative; height: 300px; width: 100%; }
+.chart-box.tall { height: 350px; }
+.chart-box.short { height: 240px; }
+
+/* Recommendations */
+.rec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.rec-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px 20px; box-shadow: var(--shadow);
+}
+.rec-num {
+  display: inline-flex; width: 26px; height: 26px; align-items: center; justify-content: center;
+  border-radius: 8px; background: var(--msu-soft); color: var(--msu); font-weight: 800; font-size: 13px; margin-right: 8px;
+}
+.rec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.rec-title { font-weight: 700; font-size: 15px; display: flex; align-items: center; }
+.rec-body { font-size: 13.5px; color: var(--text-2); margin: 0; }
+
+/* Footer */
+footer {
+  margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border);
+  color: var(--text-3); font-size: 12.5px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+}
+
+@media (max-width: 1024px) {
+  .kpi-grid, .spill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-2, .grid-3, .grid-2-1, .grid-1-2, .insight-strip, .rec-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .topbar-inner { padding: 10px 14px; }
+  .container { padding: 18px 14px 60px; }
+  .hero { padding: 22px 20px; }
+  .kpi-grid { grid-template-columns: 1fr; }
+  .funnel-row { grid-template-columns: 130px 1fr 90px; font-size: 12px; }
+}
+@media print {
+  .topbar, .controls, .icon-btn { display: none !important; }
+  body { background: #fff; color: #000; }
+  .card, .kpi, .hero { box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="brand-dot"></span>Kütüphane Analiz 2026</div>
+    <nav class="nav-links">
+      <a href="#ozet">Özet</a>
+      <a href="#zaman">Zaman Serisi</a>
+      <a href="#salonlar">Kütüphane & Salon</a>
+      <a href="#seanslar">Seans & Gece</a>
+      <a href="#iptal">İptal & Ceza</a>
+      <a href="#sadakat">Sadakat & Kohort</a>
+      <a href="#demografi">Demografi</a>
+      <a href="#oneriler">Öneriler</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeBtn" title="Tema Değiştir">🌙 Koyu</button>
+      <button class="icon-btn" onclick="window.print()" title="PDF / Yazdır">🖨️ Yazdır</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- HERO -->
+  <div class="hero" id="ozet">
+    <div class="hero-badge">📊 16 Ocak – 2 Aralık 2026 • 297 Excel Dosyası • KVKK Uyumlu Anonim Rapor</div>
+    <h1>Kütüphane Koltuk Rezervasyonları<br>Kapsamlı Veri Analizi Raporu</h1>
+    <p>Mümine Şeremet Uyumayan (MŞU), Mimar Sinan (MS) ve Dr. Sadık Ahmet (SA) kütüphanelerindeki <b>476.793</b> tekilleştirilmiş rezervasyon kaydının; zaman serisi, kapasite/koltuk kullanımı, seans ve gece alışkanlıkları, iptal/no-show/ceza dinamikleri, üye sadakati, kohort tutunması ve demografi boyutlarında uçtan uca analizi.</p>
+    <div class="hero-meta">
+      <span>🏛️ <b>3</b> Kütüphane • <b>9</b> Salon • <b>610</b> Koltuk</span>
+      <span>🧹 <b>480.564</b> ham satırdan <b>3.771</b> mükerrer kayıt temizlendi</span>
+      <span>🔒 Kişisel veriler (TC, ad, telefon, e-posta) %100 anonimleştirildi</span>
+    </div>
+  </div>
+
+  <!-- HERO KPIS -->
+  <div class="kpi-grid" id="kpiGrid"></div>
+
+  <!-- EXECUTIVE INSIGHT STRIP -->
+  <div class="insight-strip">
+    <div class="insight-box">
+      <div class="ib-title">⚡ 1 Gün Önceden Rezervasyon = -12,8 Puan Katılım</div>
+      <p class="ib-text">Aynı gün alınan rezervasyonlarda katılım <b>%75,8</b> iken, 1 gün önceden alınanlarda <b>%63,0</b>'a düşüyor; iptal oranı <b>%14,6'dan %24,1'e</b> fırlıyor.</p>
+    </div>
+    <div class="insight-box orange">
+      <div class="ib-title">🏆 %9,4 Müdavim = Oturumların %49'u</div>
+      <p class="ib-text">41+ gün gelen <b>2.025 müdavim</b> tüm gerçekleşen oturumların neredeyse yarısını oluşturuyor. Tek seferlik ziyaretçiler (%24,9) hacmin sadece %1,8'i.</p>
+    </div>
+    <div class="insight-box green">
+      <div class="ib-title">🌙 Gece Seansları En Disiplinli Dilim</div>
+      <p class="ib-text">MŞU'daki 00:00–07:00 gece seansları <b>%80,8</b> ile en yüksek gerçekleşme ve <b>%5,2</b> ile en düşük no-show oranına sahip (%76,6 erkek ağırlıklı).</p>
+    </div>
+  </div>
+
+  <!-- FUNNEL + QUICK SUMMARY -->
+  <div class="grid-2-1">
+    <div class="card">
+      <h3>Rezervasyon Sonuç Hunisi (476.793 Kayıt)</h3>
+      <p class="card-sub">Her 100 rezervasyondan 70'i koltuğa oturuyor, 19'u üye tarafından iptal ediliyor, 10'u gelmeyerek ceza alıyor.</p>
+      <div id="funnelBox"></div>
+    </div>
+    <div class="card">
+      <h3>Hızlı Operasyonel Gerçekler</h3>
+      <p class="card-sub">2 Şubat – 1 Aralık tam operasyonel dönem (283 gün) göstergeleri</p>
+      <div id="quickFacts" style="display:grid;gap:10px;"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: TIME SERIES -->
+  <section id="zaman">
+    <div class="sec-head">
+      <div>
+        <h2>1. Zaman Serisi, Mevsimsellik ve Kritik Olaylar</h2>
+        <p>16 Ocak – 2 Aralık 2026 arasındaki tüm günlerin kütüphane bazlı seyri, bayram kapanışları, sınav zirveleri ve MŞU Eylül kapanışı.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="controls">
+        <div class="seg" id="tsMetric">
+          <button aria-pressed="true" data-v="vis">Tekil Ziyaretçi</button>
+          <button aria-pressed="false" data-v="res">Toplam Rezervasyon</button>
+        </div>
+        <div class="seg" id="tsMode">
+          <button aria-pressed="true" data-v="raw">Günlük</button>
+          <button aria-pressed="false" data-v="ma">7 Günlük Ortalama</button>
+        </div>
+        <div class="seg" id="tsKind">
+          <button aria-pressed="true" data-v="lib">Kütüphaneler</button>
+          <button aria-pressed="false" data-v="tot">Toplam</button>
+        </div>
+        <div class="legend-pills" id="tsLegend"></div>
+      </div>
+      <div class="svg-wrap">
+        <svg id="ts-svg" viewBox="0 0 1240 420" role="img" aria-label="Günlük zaman serisi grafiği"></svg>
+      </div>
+      <p class="card-sub" style="margin:10px 0 0;">Gri dikey bantlar hafta sonlarını gösterir. Grafik üzerinde gezinerek her günün ayrıntılarını inceleyebilirsiniz.</p>
+      <div class="events-grid" id="eventsGrid"></div>
+    </div>
+
+    <div class="grid-2 mt-16">
+      <div class="card">
+        <h3>Aylık Gerçekleşen Oturumlar & Katılım Oranı</h3>
+        <p class="card-sub">Nisan–Haziran bahar zirvesi, Temmuz yaz platosu, Eylül MŞU kapanışı ve Ekim toparlanması</p>
+        <div class="chart-box"><canvas id="monthlyChart"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Haftanın Günlerine Göre Yoğunluk & No-Show</h3>
+        <p class="card-sub">Salı en yoğun gün (1.093 kişi); hafta sonu katılım düşerken no-show %11,7'ye çıkıyor</p>
+        <div class="chart-box"><canvas id="dowChart"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: LIBRARIES & HALLS -->
+  <section id="salonlar">
+    <div class="sec-head">
+      <div>
+        <h2>2. Kütüphane, Salon ve Koltuk Kapasitesi Analizi</h2>
+        <p>3 kütüphane, 9 salon ve 610 koltuğun doluluk oranları, kapasite darboğazları ve en çok/en az tercih edilen sandalyeler.</p>
+      </div>
+    </div>
+
+    <div class="grid-3" id="libCards"></div>
+
+    <div class="card mt-16">
+      <h3>9 Salon Performans ve Doluluk Matrisi</h3>
+      <p class="card-sub">MS Araştırma Salonu (%91,2) ve SA Zemin Kat (%86,4) kapasite sınırında; SA 1. Kat (%46,9) ve MS Bilgisayar (%37,2) boş kapasite barındırıyor.</p>
+      <div class="table-wrap">
+        <table id="hallTable"></table>
+      </div>
+    </div>
+
+    <div class="card mt-16">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
+        <div>
+          <h3>Sandalye / Masa Popülerlik Analizi</h3>
+          <p class="card-sub" style="margin:0;">Aynı salondaki en popüler 10 ve en az tercih edilen 5 sandalye — köşe, priz, pencere ve sessiz bölge tercihi belirgin.</p>
+        </div>
+        <div class="seg" id="seatHallSeg"></div>
+      </div>
+      <div class="chart-box short"><canvas id="seatChart"></canvas></div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: SESSIONS & NIGHT -->
+  <section id="seanslar">
+    <div class="sec-head">
+      <div>
+        <h2>3. Seans Dilimleri, Gece (Uyumayan) Kullanımı ve Giriş Zamanlaması</h2>
+        <p>Sabah, öğleden sonra, akşam ve gece seanslarının katılım, no-show, cinsiyet kırılımı ile aynı gün çoklu seans maratonları.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Seans Dilimine Göre Katılım, No-Show ve Kadın Oranı</h3>
+        <p class="card-sub">Sabah seansında no-show %12,5 ile zirvede; gece seansında %5,2 ile dip seviyede</p>
+        <div class="chart-box"><canvas id="bucketChart"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>🌙 Gece / Uyumayan Seansları (00:00–07:00, MŞU)</h3>
+        <p class="card-sub">9.363 rezervasyon • 7.564 gerçekleşen oturum • 1.826 tekil gece çalışıcısı • %80,8 katılım</p>
+        <div class="chart-box"><canvas id="nightDowChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="grid-2 mt-16">
+      <div class="card">
+        <h3>Seans İçi Anlık Giriş Zamanlaması (331.776 Oturum)</h3>
+        <p class="card-sub">Oturumların %64,5'i seans başında, %35,5'i ise seans başladıktan sonra (medyan +115 dk) anlık boş koltukla başlamış.</p>
+        <div class="chart-box short"><canvas id="checkinChart"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>En Popüler Seans Saatleri (İlk 10)</h3>
+        <p class="card-sub">09:00–16:55 ve 17:00–22:45 tüm hacmin yarısından fazlasını oluşturuyor</p>
+        <div class="table-wrap" style="max-height:255px;overflow:auto;">
+          <table id="topSessionsTable"></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: CANCELLATIONS, NO-SHOW & PENALTIES -->
+  <section id="iptal">
+    <div class="sec-head">
+      <div>
+        <h2>4. İptal, Gelmeme (No-Show) ve Ceza Dinamikleri</h2>
+        <p>Ön rezervasyon süresinin (lead time) iptal ve no-show'a çarpıcı etkisi, kronik cezalılar (Pareto) ve personel iptal nedenleri.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Ön Rezervasyon Süresi Etkisi: Aynı Gün vs 1 Gün Önce</h3>
+        <p class="card-sub">1 gün önceden alınan rezervasyonların %37'si gerçekleşmiyor (iptal + no-show); aynı gün alınanlarda bu oran %24.</p>
+        <div class="chart-box"><canvas id="leadTimeChart"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Ceza Sıklığı Dağılımı (14.005 Cezalı Üye)</h3>
+        <p class="card-sub">Tüm cezaların %39,2'si en çok ceza alan %10'luk gruptan; 11+ ceza alan 904 kronik üye var (rekor: 51 ceza).</p>
+        <div class="chart-box"><canvas id="penFreqChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="grid-2 mt-16">
+      <div class="card">
+        <h3>Ceza Politikasının Etkinliği (Veri Bulguları)</h3>
+        <p class="card-sub">49.278 toplam ceza (49.181 gelmeme/geç kalma + 97 mola aşımı)</p>
+        <div id="penaltyInsights" style="display:grid;gap:10px;"></div>
+      </div>
+      <div class="card">
+        <h3>Personel / Yönetici İptali Nedenleri (3.787 Kayıt)</h3>
+        <p class="card-sub">Açıklama girilen 709 kaydın dağılımı (3.078 kayıtta neden alanı boş bırakılmış)</p>
+        <div class="chart-box short"><canvas id="staffCancelChart"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: LOYALTY, COHORTS & MOBILITY -->
+  <section id="sadakat">
+    <div class="sec-head">
+      <div>
+        <h2>5. Üye Sadakati, Kohort Tutunması ve Kütüphaneler Arası Geçiş</h2>
+        <p>21.662 tekil ziyaretçinin sadakat katmanları, kesintisiz çalışma serileri, aylık kohort tutunması ve MŞU kapanışındaki talep kayması.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Sadakat Piramidi: Üye Payı vs Oturum Payı</h3>
+        <p class="card-sub">Kullanıcıların %55'i yılda 1–5 gün gelirken, %9,4'lük müdavim kesim tüm oturumların %49'unu üretiyor.</p>
+        <div class="chart-box"><canvas id="loyaltyChart"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>En Sadık 10 Üye (Tamamen Anonim) & Maraton İstatistikleri</h3>
+        <p class="card-sub">En uzun kesintisiz seri <b>44 gün</b> • 8.471 üye aynı gün içinde 2+ seansa katılmış (%13,4 maraton günü)</p>
+        <div class="table-wrap">
+          <table id="topUsersTable"></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- MSU CLOSURE SPILLOVER SPOTLIGHT -->
+    <div class="card mt-16" style="border-left:4px solid var(--ms);">
+      <h3>🔄 MŞU 27 Günlük Kapanış & Talep Kayması (Spillover) Analizi (7 Eylül – 3 Ekim 2026)</h3>
+      <p class="card-sub">Mümine Şeremet Uyumayan Kütüphanesi 27 gün kapalı kaldığında, aktif kullanıcıları nasıl davrandı ve diğer iki kütüphane bu yükü nasıl karşıladı?</p>
+      <div class="spill-grid" id="spillGrid"></div>
+    </div>
+
+    <div class="grid-2 mt-16">
+      <div class="card">
+        <h3>Aylık Yeni Üye Kazanımı vs Geri Dönen Üyeler</h3>
+        <p class="card-sub">Şubat'ta 7.185 başlangıç üyesinin ardından her ay 1.100–2.400 yeni üye sisteme katılmaya devam etti</p>
+        <div class="chart-box"><canvas id="acqChart"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Kütüphaneler Arası Hareketlilik (21.662 Tekil Üye)</h3>
+        <p class="card-sub">Üyelerin %71,6'sı tek kütüphaneye sadık; %28,4'ü birden fazla, %6,4'ü (1.388 kişi) her 3 kütüphaneyi de kullanıyor</p>
+        <div class="chart-box"><canvas id="crossLibChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card mt-16">
+      <h3>Aylık Kohort Tutunma (Retention) Isı Haritası (%)</h3>
+      <p class="card-sub">Bir ayda kütüphaneye ilk kez gelen üyelerin sonraki aylarda geri gelme yüzdesi (Ay 0 = %100)</p>
+      <div class="table-wrap">
+        <table class="hm-table" id="cohortTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: DEMOGRAPHICS -->
+  <section id="demografi">
+    <div class="sec-head">
+      <div>
+        <h2>6. Demografi ve Kullanıcı Profili</h2>
+        <p>Cinsiyet dağılımı ve davranış farkları, e-posta sağlayıcıları (üniversite sinyali), yabancı uyruklu ve genç (veli kayıtlı) üyeler.</p>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Kütüphaneye Göre Cinsiyet Dağılımı</h3>
+        <p class="card-sub">MS (%60,3) ve SA (%60,6) kadın ağırlıklı; MŞU (%53,5) gece seanslarıyla daha dengeli</p>
+        <div class="chart-box short"><canvas id="genderLibChart"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Cinsiyete Göre Rezervasyon Davranışı</h3>
+        <p class="card-sub">Erkeklerde katılım %4,4 puan daha yüksek (%72,3 vs %67,9), iptal oranı daha düşük</p>
+        <div class="chart-box short"><canvas id="genderBehChart"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Üye Profili Sinyalleri (Anonim)</h3>
+        <p class="card-sub">21.662 tekil ziyaretçi bazında demografik göstergeler</p>
+        <div id="demoFacts" style="display:grid;gap:10px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: STRATEGIC RECOMMENDATIONS -->
+  <section id="oneriler">
+    <div class="sec-head">
+      <div>
+        <h2>7. Veriye Dayalı Stratejik Öneriler & Aksiyon Planı</h2>
+        <p>476.793 kaydın analizinden doğrudan çıkan, yüksek etkili ve ölçülebilir 6 operasyonel iyileştirme önerisi.</p>
+      </div>
+    </div>
+    <div class="rec-grid">
+      <div class="rec-card">
+        <div class="rec-head">
+          <div class="rec-title"><span class="rec-num">1</span>1 Gün Önceden Alınan Rezervasyonlara Hatırlatma & Onay</div>
+          <span class="pill pill-rose">Yüksek Etki</span>
+        </div>
+        <p class="rec-body">1 gün önceden alınan 225.637 rezervasyonun <b>%37'si</b> (24,1% iptal + 11,9% no-show) gerçekleşmiyor. Seans başlangıcından 2 saat önce SMS/mobil "Gelecek misiniz? Tek tıkla iptal et" bildirimiyle yıllık ~10.000+ boş kalan koltuk erken serbest bırakılıp bekleyen üyelere kazandırılabilir.</p>
+      </div>
+      <div class="rec-card">
+        <div class="rec-head">
+          <div class="rec-title"><span class="rec-num">2</span>Kademeli Ceza Politikası (Kronik No-Show'lara Özel)</div>
+          <span class="pill pill-amber">Operasyonel</span>
+        </div>
+        <p class="rec-body">Mevcut sabit <b>1 günlük ceza</b> ilk kez hata yapanları caydırıyor ama <b>11+ ceza alan 904 kronik üye</b> toplam cezaların büyük kısmını üretmeye devam ediyor (en üst %10 = cezaların %39,2'si). İlk ihlalde 1 gün, 30 gün içinde 3. ihlalde 3 gün, 5. ihlalde 7 gün kademeli yaptırım uygulanmalı.</p>
+      </div>
+      <div class="rec-card">
+        <div class="rec-head">
+          <div class="rec-title"><span class="rec-num">3</span>MS Araştırma ve SA Zemin Kat Kapasite Dengeleme</div>
+          <span class="pill pill-blue">Kapasite</span>
+        </div>
+        <p class="rec-body"><b>MS Araştırma (%91,2)</b> ve <b>SA Zemin Kat (%86,4)</b> ortalama dolulukla darboğazda; buna karşılık <b>SA 1. Kat (%46,9)</b> ve <b>MS Bilgisayar (%37,2)</b> belirgin boş kapasiteye sahip. Rezervasyon ekranında alternatif boş salon önerisi ve SA 1. Kat'ta priz/aydınlatma/konfor iyileştirmesi yapılmalı.</p>
+      </div>
+      <div class="rec-card">
+        <div class="rec-head">
+          <div class="rec-title"><span class="rec-num">4</span>Sabah Seanslarına Esnek Giriş & Dinamik Koltuk Serbestleştirme</div>
+          <span class="pill pill-orange">Verimlilik</span>
+        </div>
+        <p class="rec-body">Sabah seansları <b>%12,5 no-show</b> ile günün en sorunlu dilimi. Öte yandan oturumların <b>%35,5'i</b> seans başladıktan sonra anlık rezervasyonla doluyor. Sabah seanslarında gelmeyenlerin koltuklarının 20–30 dk içinde otomatik serbest kalması anlık talebi doğrudan karşılar.</p>
+      </div>
+      <div class="rec-card">
+        <div class="rec-head">
+          <div class="rec-title"><span class="rec-num">5</span>Planlı Bakım / Kapanışlarda Otomatik Yönlendirme</div>
+          <span class="pill pill-violet">Kriz Yönetimi</span>
+        </div>
+        <p class="rec-body">MŞU'nun 27 günlük Eylül kapanışında aktif kullanıcılarının <b>%27,6'sı</b> diğer kütüphanelere kaydı ve MS'de günlük yoğunluk <b>+%23,8</b> arttı (472 kişi rekoru). Gelecekteki planlı kapanışlarda MS/SA'da geçici gece/uzatılmış seans açılarak kapasite şoku emilebilir.</p>
+      </div>
+      <div class="rec-card">
+        <div class="rec-head">
+          <div class="rec-title"><span class="rec-num">6</span>Müdavim Programı & Gece Seansı Çeşitlendirme</div>
+          <span class="pill pill-green">Deneyim</span>
+        </div>
+        <p class="rec-body"><b>2.025 müdavim</b> tüm hacmin %49'unu oluşturuyor; bu kitleye "sıfır no-show" rozeti karşılığı erken rezervasyon önceliği verilebilir. Ayrıca %80,8 katılımla en disiplinli dilim olan gece seansı, sınav dönemlerinde (Nisan–Haziran, Ekim–Kasım) MS veya SA'da da pilot olarak test edilebilir.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>Kütüphane Koltuk Rezervasyonları 2026 Veri Analizi • 16 Ocak – 2 Aralık 2026 • 476.793 Tekil Kayıt</div>
+    <div>KVKK Uyumlu: Tüm kişisel veriler analiz öncesinde anonimleştirilmiştir.</div>
+  </footer>
+</main>
+
+<div class="tip" id="tip"></div>
+
+<script>
+const DATA = {"overview":{"date_min":"2026-01-16","date_max":"2026-12-02","total_files":297,"raw_rows":480564,"duplicate_rows_removed":3771,"total_reservations":476793,"attended_reservations":332116,"noshow_reservations":49181,"user_cancel_reservations":91208,"staff_cancel_reservations":3787,"break_violation_reservations":97,"pending_reservations":404,"attendance_rate":69.72,"noshow_rate":10.32,"user_cancel_rate":19.15,"staff_cancel_rate":0.79,"effective_noshow_rate_excl_cancel":12.9,"unique_users_all":23906,"unique_users_attended":21662,"never_attended_users":2244,"active_days":296,"op_days":283,"avg_daily_reservations_op":1681.1,"avg_daily_unique_visitors_op":1024.2,"peak_day_date":"2026-04-07","peak_day_visitors":1438,"peak_day_res_date":"2026-05-01","peak_day_res_count":2527,"est_total_study_hours":2233953.0,"total_unique_seats":610,"libraries_count":3,"halls_count":9},"status_breakdown":[{"code":0,"label":"Tamamlandı (Geldi)","count":331776,"pct":69.58},{"code":1,"label":"Bekleyen (Aktif)","count":404,"pct":0.08},{"code":2,"label":"İçeride (Devam Eden)","count":340,"pct":0.07},{"code":3,"label":"Gelmedi / Geç Kaldı (Cezalı)","count":49181,"pct":10.31},{"code":4,"label":"Mola Aşımı (Cezalı)","count":97,"pct":0.02},{"code":5,"label":"Personel İptali","count":3787,"pct":0.79},{"code":6,"label":"Üye İptali","count":91208,"pct":19.13}],"daily_series":[["2026-01-16",1,0,1,2,1,0,2,3,0,0],["2026-01-17",1,0,0,1,1,0,1,2,1,0],["2026-01-18",0,0,0,0,0,0,0,0,0,0],["2026-01-19",0,0,0,0,1,0,0,1,0,0],["2026-01-20",0,0,0,0,2,1,0,3,1,0],["2026-01-21",0,0,0,0,0,0,0,0,0,0],["2026-01-22",0,0,0,0,0,0,0,0,0,0],["2026-01-23",0,0,0,0,0,0,0,0,0,0],["2026-01-24",0,0,0,0,0,0,0,0,0,0],["2026-01-25",0,0,0,0,3,0,0,3,2,1],["2026-01-26",0,0,0,0,5,1,0,6,6,0],["2026-01-27",0,0,0,0,2,3,0,5,1,1],["2026-01-28",1,0,0,1,3,2,1,6,4,0],["2026-01-29",0,0,0,0,7,3,2,12,7,1],["2026-01-30",0,0,0,0,4,4,0,8,4,0],["2026-01-31",0,0,0,0,2,2,2,6,5,1],["2026-02-01",0,0,0,0,13,2,4,19,13,4],["2026-02-02",2,11,18,31,385,272,271,928,42,127],["2026-02-03",576,356,265,1192,943,635,458,2036,253,400],["2026-02-04",550,376,306,1224,963,616,469,2048,177,392],["2026-02-05",551,324,262,1127,931,557,439,1927,196,432],["2026-02-06",502,329,262,1086,887,529,417,1833,201,399],["2026-02-07",548,320,297,1161,992,539,465,1996,199,458],["2026-02-08",546,332,275,1149,953,559,417,1929,193,419],["2026-02-09",519,354,298,1161,871,580,464,1915,153,426],["2026-02-10",600,367,279,1241,977,581,434,1992,200,399],["2026-02-11",585,351,288,1220,968,589,442,1999,196,459],["2026-02-12",578,329,278,1185,952,550,415,1917,164,412],["2026-02-13",547,309,248,1103,921,493,373,1787,171,383],["2026-02-14",531,346,280,1150,945,553,455,1953,188,459],["2026-02-15",495,281,207,983,945,531,344,1820,226,445],["2026-02-16",495,337,272,1101,845,527,438,1810,158,420],["2026-02-17",587,359,257,1198,982,576,376,1934,175,421],["2026-02-18",561,290,257,1105,960,514,417,1891,178,424],["2026-02-19",466,247,170,879,808,413,251,1472,139,337],["2026-02-20",575,227,173,972,957,381,290,1628,152,367],["2026-02-21",631,275,203,1099,1182,510,351,2043,247,513],["2026-02-22",634,238,190,1054,1116,448,345,1909,217,446],["2026-02-23",580,286,220,1082,920,500,346,1766,137,347],["2026-02-24",605,316,200,1117,1053,497,329,1879,168,411],["2026-02-25",599,242,215,1052,996,417,338,1751,151,387],["2026-02-26",569,264,186,1013,991,442,330,1763,200,372],["2026-02-27",614,259,212,1080,1013,442,345,1800,164,350],["2026-02-28",620,260,238,1110,1116,506,411,2033,271,459],["2026-03-01",380,138,121,636,729,270,216,1215,145,306],["2026-03-02",508,273,203,980,858,459,303,1620,135,364],["2026-03-03",628,266,178,1071,1038,418,276,1732,139,350],["2026-03-04",607,241,202,1043,1013,388,302,1703,143,343],["2026-03-05",614,250,195,1052,1003,395,285,1683,123,327],["2026-03-06",598,228,188,1010,980,371,292,1643,141,324],["2026-03-07",594,231,219,1037,1061,413,356,1830,207,408],["2026-03-08",562,212,179,948,1042,347,302,1691,192,364],["2026-03-09",596,303,199,1090,938,476,285,1699,126,319],["2026-03-10",581,297,178,1047,1026,446,262,1734,150,364],["2026-03-11",616,278,188,1078,1008,436,283,1727,125,357],["2026-03-12",653,249,177,1073,1097,398,271,1766,153,365],["2026-03-13",615,231,181,1022,1032,411,293,1736,152,374],["2026-03-14",616,248,169,1027,1144,454,310,1908,209,454],["2026-03-15",611,215,171,995,1106,391,291,1788,183,405],["2026-03-16",590,253,210,1047,1007,469,350,1826,170,410],["2026-03-17",647,251,216,1112,1117,432,342,1891,162,411],["2026-03-18",576,236,165,973,989,419,303,1711,213,353],["2026-03-19",0,0,0,0,0,0,0,0,0,0],["2026-03-20",0,0,0,0,0,0,0,0,0,0],["2026-03-21",0,0,0,0,0,0,0,0,0,0],["2026-03-22",0,0,0,0,0,0,0,0,0,0],["2026-03-23",531,349,282,1160,946,594,446,1986,193,511],["2026-03-24",612,386,229,1225,1097,641,348,2086,206,495],["2026-03-25",644,392,238,1272,1064,634,329,2027,179,473],["2026-03-26",643,415,218,1271,1027,704,353,2084,181,497],["2026-03-27",583,411,217,1208,1020,658,328,2006,221,455],["2026-03-28",669,434,218,1317,1214,784,344,2342,238,631],["2026-03-29",0,0,0,0,0,0,0,0,0,0],["2026-03-30",578,449,290,1309,947,742,471,2160,189,535],["2026-03-31",627,446,315,1386,1109,712,517,2338,234,569],["2026-04-01",639,439,322,1398,1072,682,477,2231,202,502],["2026-04-02",645,445,288,1377,1065,742,512,2319,207,581],["2026-04-03",636,400,294,1325,1031,634,495,2160,160,523],["2026-04-04",640,438,291,1361,1112,753,517,2382,226,637],["2026-04-05",674,431,311,1412,1120,812,531,2463,272,605],["2026-04-06",601,465,335,1397,931,750,514,2195,176,503],["2026-04-07",650,459,335,1438,1027,727,545,2299,161,565],["2026-04-08",642,442,312,1395,1119,744,572,2435,241,636],["2026-04-09",631,424,331,1386,1093,715,548,2356,204,624],["2026-04-10",598,385,284,1266,1075,690,513,2278,188,671],["2026-04-11",630,417,303,1348,1178,708,518,2404,185,689],["2026-04-12",617,399,304,1315,1191,699,500,2390,210,684],["2026-04-13",624,427,325,1374,1005,714,533,2252,170,592],["2026-04-14",675,435,324,1429,1090,704,542,2336,160,599],["2026-04-15",664,439,334,1432,1167,768,527,2462,194,668],["2026-04-16",605,430,311,1339,1142,744,534,2420,214,693],["2026-04-17",616,417,305,1335,1156,742,534,2432,237,692],["2026-04-18",607,411,299,1312,1169,735,492,2396,264,678],["2026-04-19",598,380,287,1259,1088,714,522,2324,221,675],["2026-04-20",581,431,325,1333,978,723,523,2224,166,585],["2026-04-21",616,421,306,1339,1014,718,523,2255,178,605],["2026-04-22",594,394,307,1292,1075,733,542,2350,207,705],["2026-04-23",624,411,296,1328,1194,762,520,2476,229,705],["2026-04-24",587,428,289,1300,1098,702,520,2320,182,683],["2026-04-25",538,371,272,1176,1054,737,486,2277,228,719],["2026-04-26",0,0,0,0,0,0,0,0,0,0],["2026-04-27",546,423,307,1274,879,713,544,2136,179,561],["2026-04-28",639,424,315,1372,1041,707,543,2291,164,611],["2026-04-29",625,420,322,1356,1079,732,563,2374,178,662],["2026-04-30",619,427,301,1346,1046,758,547,2351,187,689],["2026-05-01",648,407,306,1358,1181,762,584,2527,240,741],["2026-05-02",623,408,315,1344,1090,716,514,2320,191,636],["2026-05-03",590,377,288,1253,1085,749,551,2385,245,723],["2026-05-04",567,428,320,1311,971,719,532,2222,159,628],["2026-05-05",642,412,326,1376,1047,720,552,2319,183,627],["2026-05-06",649,433,331,1410,1155,748,515,2418,183,665],["2026-05-07",618,421,264,1301,1129,719,476,2324,178,702],["2026-05-08",597,392,256,1244,1122,711,444,2277,221,690],["2026-05-09",601,372,250,1221,1136,719,388,2243,212,673],["2026-05-10",565,375,231,1168,1097,760,426,2283,243,739],["2026-05-11",496,423,263,1178,865,741,428,2034,145,582],["2026-05-12",628,411,262,1296,1074,722,453,2249,161,622],["2026-05-13",599,414,268,1277,1039,740,475,2254,290,499],["2026-05-14",594,426,266,1283,1047,705,393,2145,202,486],["2026-05-15",567,410,251,1228,1034,649,401,2084,299,378],["2026-05-16",613,412,263,1284,1081,657,384,2122,335,311],["2026-05-17",0,0,0,0,249,166,150,565,0,39],["2026-05-18",547,439,276,1257,903,691,413,2007,240,300],["2026-05-19",636,393,235,1262,1038,608,382,2028,291,306],["2026-05-20",597,415,263,1272,986,645,409,2040,270,344],["2026-05-21",622,435,263,1316,1029,664,406,2099,292,299],["2026-05-22",608,393,261,1260,1013,624,384,2021,261,315],["2026-05-23",653,399,261,1309,1004,633,365,2002,283,290],["2026-05-24",609,394,265,1262,1033,645,388,2066,326,333],["2026-05-25",555,400,269,1218,891,598,373,1862,232,268],["2026-05-26",0,0,0,0,0,0,0,0,0,0],["2026-05-27",0,0,0,0,0,0,0,0,0,0],["2026-05-28",0,0,0,0,0,0,0,0,0,0],["2026-05-29",0,0,0,0,0,0,0,0,0,0],["2026-05-30",0,0,0,0,0,0,0,0,0,0],["2026-05-31",559,384,252,1194,955,602,380,1937,309,309],["2026-06-01",617,424,275,1313,931,626,392,1949,202,309],["2026-06-02",658,424,279,1358,990,635,382,2007,233,286],["2026-06-03",678,433,280,1385,1008,617,386,2011,202,275],["2026-06-04",642,435,270,1343,977,605,412,1994,250,258],["2026-06-05",662,405,262,1327,977,604,378,1959,221,257],["2026-06-06",0,0,0,0,0,0,0,0,0,0],["2026-06-07",0,0,0,0,0,0,0,0,0,0],["2026-06-08",595,422,277,1288,914,589,394,1897,237,250],["2026-06-09",697,420,272,1385,1022,569,403,1994,234,242],["2026-06-10",668,403,273,1340,1044,576,404,2024,214,308],["2026-06-11",668,411,268,1342,985,564,385,1934,191,271],["2026-06-12",685,400,264,1347,1062,589,359,2010,228,304],["2026-06-13",682,404,269,1350,1018,577,371,1966,215,281],["2026-06-14",655,376,267,1295,976,570,378,1924,236,249],["2026-06-15",613,396,259,1262,926,567,375,1868,189,282],["2026-06-16",661,403,273,1332,992,570,360,1922,196,255],["2026-06-17",626,405,275,1303,946,570,353,1869,190,223],["2026-06-18",636,389,256,1278,980,536,352,1868,232,233],["2026-06-19",0,0,0,0,0,0,0,0,0,0],["2026-06-20",274,199,134,606,461,322,208,991,125,125],["2026-06-21",256,135,106,497,420,252,187,859,101,130],["2026-06-22",261,243,142,645,412,381,230,1023,94,153],["2026-06-23",312,229,147,685,524,367,236,1127,112,162],["2026-06-24",304,207,137,647,490,342,208,1040,111,125],["2026-06-25",260,190,114,563,433,319,178,930,101,117],["2026-06-26",242,167,114,523,439,279,188,906,74,144],["2026-06-27",259,183,140,582,452,288,207,947,78,108],["2026-06-28",245,184,122,546,443,308,199,950,83,129],["2026-06-29",254,256,154,663,451,403,239,1093,90,133],["2026-06-30",354,266,149,769,561,417,222,1200,89,136],["2026-07-01",340,241,164,742,561,373,265,1199,143,133],["2026-07-02",349,227,195,770,601,364,281,1246,107,140],["2026-07-03",322,229,172,722,560,385,270,1215,130,136],["2026-07-04",330,214,176,720,567,349,273,1189,111,152],["2026-07-05",283,189,158,627,473,307,275,1055,118,115],["2026-07-06",310,288,185,781,518,459,296,1273,97,143],["2026-07-07",376,286,172,827,663,453,277,1393,143,163],["2026-07-08",373,282,169,824,622,464,254,1340,111,162],["2026-07-09",331,267,177,773,571,452,288,1311,103,175],["2026-07-10",345,279,165,789,530,432,279,1241,85,129],["2026-07-11",337,257,171,763,558,423,270,1251,130,125],["2026-07-12",307,212,164,679,554,332,243,1129,106,122],["2026-07-13",349,293,197,831,572,481,307,1360,95,159],["2026-07-14",422,298,212,928,709,508,342,1559,133,199],["2026-07-15",398,271,182,849,670,470,304,1444,124,175],["2026-07-16",353,281,193,824,623,472,314,1409,120,184],["2026-07-17",393,274,183,847,645,459,297,1401,126,162],["2026-07-18",412,239,155,806,694,399,269,1362,136,140],["2026-07-19",343,183,151,675,585,354,245,1184,126,139],["2026-07-20",400,285,197,880,638,452,319,1409,103,159],["2026-07-21",0,0,0,0,0,0,0,0,0,0],["2026-07-22",443,319,205,961,742,499,343,1584,137,169],["2026-07-23",483,298,189,966,805,492,300,1597,133,197],["2026-07-24",451,281,198,929,738,453,300,1491,120,186],["2026-07-25",326,222,150,696,577,393,247,1217,142,163],["2026-07-26",332,156,123,609,551,257,199,1007,88,124],["2026-07-27",380,276,159,810,593,452,248,1293,86,161],["2026-07-28",471,270,168,906,805,446,283,1534,129,218],["2026-07-29",422,282,182,882,726,437,279,1442,109,191],["2026-07-30",449,246,153,848,729,414,256,1399,107,183],["2026-07-31",428,247,150,824,694,400,233,1327,106,173],["2026-08-01",348,242,159,746,601,404,245,1250,119,148],["2026-08-02",314,214,108,636,502,352,197,1051,103,124],["2026-08-03",396,297,196,886,651,489,306,1446,120,182],["2026-08-04",474,290,177,940,785,456,294,1535,132,209],["2026-08-05",455,313,198,964,763,510,293,1566,140,203],["2026-08-06",469,312,184,961,819,521,305,1645,146,233],["2026-08-07",452,287,184,921,788,483,287,1558,158,196],["2026-08-08",425,281,147,853,731,473,263,1467,149,194],["2026-08-09",356,224,128,707,609,415,209,1233,131,165],["2026-08-10",398,289,210,895,660,499,339,1498,138,197],["2026-08-11",504,330,223,1056,830,536,369,1735,157,243],["2026-08-12",523,322,224,1067,800,543,353,1696,163,208],["2026-08-13",522,336,226,1079,823,526,365,1714,147,240],["2026-08-14",483,329,228,1037,802,503,315,1620,139,212],["2026-08-15",0,0,0,0,0,0,0,0,0,0],["2026-08-16",403,263,166,829,677,494,275,1446,146,218],["2026-08-17",501,324,229,1051,802,552,354,1708,138,270],["2026-08-18",515,348,219,1077,845,532,368,1745,146,262],["2026-08-19",531,341,226,1096,913,534,336,1783,163,276],["2026-08-20",530,348,218,1092,841,523,334,1698,155,224],["2026-08-21",526,327,226,1077,859,528,339,1726,182,246],["2026-08-22",457,307,212,975,803,498,341,1642,184,253],["2026-08-23",457,309,196,956,760,540,315,1615,164,244],["2026-08-24",512,375,250,1132,779,551,358,1688,115,249],["2026-08-25",588,347,242,1176,935,549,347,1831,161,295],["2026-08-26",571,379,237,1179,887,558,364,1809,166,255],["2026-08-27",564,379,229,1170,901,554,367,1822,169,283],["2026-08-28",549,370,223,1139,855,556,342,1753,142,240],["2026-08-29",526,347,230,1102,840,562,351,1753,198,272],["2026-08-30",0,0,0,0,0,0,0,0,0,0],["2026-08-31",553,381,253,1183,772,553,376,1701,133,244],["2026-09-01",588,391,237,1212,936,551,379,1866,169,318],["2026-09-02",567,395,251,1208,939,584,354,1877,181,309],["2026-09-03",589,420,260,1264,947,607,350,1904,171,297],["2026-09-04",548,403,256,1206,880,594,351,1825,191,276],["2026-09-05",492,357,202,1047,802,559,313,1674,205,283],["2026-09-06",369,241,158,767,674,419,242,1335,178,237],["2026-09-07",0,390,241,630,0,572,408,980,110,175],["2026-09-08",0,399,241,638,0,580,365,945,94,152],["2026-09-09",0,425,231,656,0,603,360,963,105,139],["2026-09-10",0,420,244,663,0,607,353,960,100,144],["2026-09-11",0,392,244,635,0,636,343,979,106,164],["2026-09-12",0,376,205,581,0,611,367,978,132,183],["2026-09-13",0,302,171,472,0,522,300,822,136,144],["2026-09-14",0,438,249,685,0,656,360,1016,114,158],["2026-09-15",0,0,0,0,0,0,0,0,0,0],["2026-09-16",0,470,244,712,0,700,392,1092,123,197],["2026-09-17",0,454,262,716,0,660,379,1039,91,178],["2026-09-18",0,430,244,673,0,646,386,1032,105,180],["2026-09-19",0,433,257,689,0,671,399,1070,136,183],["2026-09-20",0,424,241,665,0,690,370,1060,140,185],["2026-09-21",0,472,265,736,0,677,382,1059,97,174],["2026-09-22",0,466,261,726,0,673,383,1056,96,174],["2026-09-23",0,397,217,614,0,612,371,983,123,178],["2026-09-24",0,461,269,730,0,658,381,1039,104,145],["2026-09-25",0,440,266,706,0,671,405,1076,104,196],["2026-09-26",0,447,259,704,0,694,399,1093,125,191],["2026-09-27",0,430,252,681,0,687,399,1086,153,190],["2026-09-28",0,401,240,639,0,722,397,1119,180,229],["2026-09-29",0,435,257,687,0,680,401,1081,135,194],["2026-09-30",0,442,272,714,0,632,395,1027,118,151],["2026-10-01",0,460,256,715,0,640,393,1033,97,175],["2026-10-02",0,432,270,702,0,667,414,1081,138,177],["2026-10-03",0,451,260,709,194,682,419,1295,201,266],["2026-10-04",0,397,228,625,0,677,402,1079,161,214],["2026-10-05",140,350,207,696,325,528,344,1197,192,237],["2026-10-06",233,352,198,783,527,556,315,1398,237,274],["2026-10-07",250,361,201,811,554,529,316,1399,194,261],["2026-10-08",326,365,199,888,591,557,302,1450,168,259],["2026-10-09",304,316,175,793,505,527,280,1312,174,232],["2026-10-10",383,391,211,983,686,587,370,1643,211,314],["2026-10-11",364,356,215,933,625,579,351,1555,203,256],["2026-10-12",351,383,220,953,566,579,334,1479,152,267],["2026-10-13",355,340,169,861,589,519,273,1381,155,265],["2026-10-14",396,355,186,930,607,515,320,1442,167,242],["2026-10-15",295,272,119,684,573,488,249,1310,291,221],["2026-10-16",390,325,181,894,617,487,293,1397,166,207],["2026-10-17",380,398,190,964,687,634,359,1680,245,298],["2026-10-18",222,177,110,507,337,288,193,818,106,181],["2026-10-19",380,379,224,981,623,569,332,1524,176,253],["2026-10-20",433,371,221,1021,642,564,342,1548,194,235],["2026-10-21",439,365,207,1005,659,554,327,1540,175,240],["2026-10-22",455,399,226,1077,702,581,333,1616,148,250],["2026-10-23",447,402,181,1021,704,575,305,1584,184,232],["2026-10-24",512,410,218,1135,906,636,358,1900,278,331],["2026-10-25",426,327,170,923,740,532,288,1560,190,264],["2026-10-26",387,347,213,941,572,515,328,1415,155,207],["2026-10-27",482,379,206,1067,765,570,326,1661,205,258],["2026-10-28",564,398,237,1195,953,625,401,1979,257,346],["2026-10-29",612,410,253,1262,1098,623,413,2134,266,406],["2026-10-30",516,404,226,1140,887,619,361,1867,253,311],["2026-10-31",618,414,266,1297,1033,644,409,2086,276,347],["2026-11-01",601,417,269,1282,1058,643,454,2155,323,381],["2026-11-02",497,408,250,1152,812,614,409,1835,210,323],["2026-11-03",544,405,236,1181,868,594,353,1815,211,289],["2026-11-04",526,370,231,1124,855,556,355,1766,182,330],["2026-11-05",492,393,226,1110,777,582,368,1727,194,308],["2026-11-06",399,314,140,852,625,480,233,1338,146,228],["2026-11-07",532,380,233,1142,889,619,394,1902,264,340],["2026-11-08",552,372,239,1158,939,617,388,1944,250,369],["2026-11-09",414,347,215,974,648,533,341,1522,175,267],["2026-11-10",520,345,201,1066,802,497,304,1603,155,265],["2026-11-11",457,335,177,967,710,457,285,1452,144,233],["2026-11-12",384,272,145,800,617,418,229,1264,191,226],["2026-11-13",323,228,97,645,571,393,196,1160,167,258],["2026-11-14",500,361,174,1032,805,538,300,1643,190,285],["2026-11-15",487,321,193,999,805,524,300,1629,211,260],["2026-11-16",507,373,224,1102,761,569,367,1697,158,295],["2026-11-17",554,368,221,1140,923,575,354,1852,218,310],["2026-11-18",517,338,193,1044,894,584,353,1831,273,338],["2026-11-19",491,366,175,1029,819,551,309,1679,211,241],["2026-11-20",494,322,177,988,817,516,322,1655,282,247],["2026-11-21",0,0,0,0,0,0,0,0,0,0],["2026-11-22",424,329,180,925,706,553,308,1567,230,246],["2026-11-23",332,299,160,788,530,458,262,1250,148,214],["2026-11-24",429,307,161,891,686,430,244,1360,154,206],["2026-11-25",437,326,169,929,643,465,257,1365,143,172],["2026-11-26",444,294,190,925,708,456,275,1439,171,221],["2026-11-27",434,265,156,855,669,432,229,1330,162,193],["2026-11-28",504,367,215,1085,850,571,348,1769,240,276],["2026-11-29",0,0,0,0,0,0,0,0,0,0],["2026-11-30",362,327,191,878,546,491,312,1349,152,209],["2026-12-01",470,354,192,1015,716,496,266,1478,146,215],["2026-12-02",194,131,58,383,453,370,152,975,57,123]],"monthly":[{"month":"2026-01","days":11,"total_res":55,"attended":4,"noshow":31,"user_cancel":4,"unique_visitors":3,"avg_daily_visitors":1.3,"attendance_rate":7.3,"noshow_rate":56.4,"cancel_rate":7.3,"msu_att":3,"ms_att":0,"sa_att":1,"msu_res":31,"ms_res":16,"sa_res":8},{"month":"2026-02","days":28,"total_res":49778,"attended":32928,"noshow":4929,"user_cancel":10868,"unique_visitors":6418,"avg_daily_visitors":1069.4,"attendance_rate":66.1,"noshow_rate":9.9,"cancel_rate":21.8,"msu_att":16958,"ms_att":8958,"sa_att":7012,"msu_res":25585,"ms_res":13759,"sa_res":10434},{"month":"2026-03","days":26,"total_res":47932,"attended":32529,"noshow":4509,"user_cancel":10764,"unique_visitors":6534,"avg_daily_visitors":1091.9,"attendance_rate":67.9,"noshow_rate":9.4,"cancel_rate":22.5,"msu_att":17890,"ms_att":8689,"sa_att":5950,"msu_res":26612,"ms_res":12862,"sa_res":8458},{"month":"2026-04","days":29,"total_res":67588,"attended":43120,"noshow":5790,"user_cancel":18342,"unique_visitors":7187,"avg_daily_visitors":1345.3,"attendance_rate":63.8,"noshow_rate":8.6,"cancel_rate":27.1,"msu_att":20078,"ms_att":13196,"sa_att":9846,"msu_res":31289,"ms_res":21062,"sa_res":15237},{"month":"2026-05","days":26,"total_res":54833,"attended":35346,"noshow":5991,"user_cancel":12505,"unique_visitors":6180,"avg_daily_visitors":1275.3,"attendance_rate":64.5,"noshow_rate":10.9,"cancel_rate":22.8,"msu_att":16962,"ms_att":10996,"sa_att":7388,"msu_res":26254,"ms_res":17413,"sa_res":11166},{"month":"2026-06","days":27,"total_res":42262,"attended":31690,"noshow":4528,"user_cancel":5745,"unique_visitors":6039,"avg_daily_visitors":1036.1,"attendance_rate":75.0,"noshow_rate":10.7,"cancel_rate":13.6,"msu_att":15527,"ms_att":9808,"sa_att":6355,"msu_res":20834,"ms_res":13042,"sa_res":8386},{"month":"2026-07","days":30,"total_res":39861,"attended":31414,"noshow":3504,"user_cancel":4777,"unique_visitors":4640,"avg_daily_visitors":802.9,"attendance_rate":78.8,"noshow_rate":8.8,"cancel_rate":12.0,"msu_att":14891,"ms_att":9852,"sa_att":6671,"msu_res":18874,"ms_res":12631,"sa_res":8356},{"month":"2026-08","days":29,"total_res":46734,"attended":35646,"noshow":4304,"user_cancel":6585,"unique_visitors":5116,"avg_daily_visitors":999.4,"attendance_rate":76.3,"noshow_rate":9.2,"cancel_rate":14.1,"msu_att":17118,"ms_att":11332,"sa_att":7196,"msu_res":22633,"ms_res":14794,"sa_res":9307},{"month":"2026-09","days":29,"total_res":34036,"attended":24375,"noshow":3822,"user_cancel":5724,"unique_visitors":4770,"avg_daily_visitors":760.6,"attendance_rate":71.6,"noshow_rate":11.2,"cancel_rate":16.8,"msu_att":3666,"ms_att":13035,"sa_att":7674,"msu_res":5178,"ms_res":18174,"sa_res":10684},{"month":"2026-10","days":31,"total_res":46363,"attended":31952,"noshow":6015,"user_cancel":8026,"unique_visitors":7174,"avg_daily_visitors":919.2,"attendance_rate":68.9,"noshow_rate":13.0,"cancel_rate":17.3,"msu_att":12325,"ms_att":12319,"sa_att":7308,"msu_res":18267,"ms_res":17646,"sa_res":10450},{"month":"2026-11","days":28,"total_res":44898,"attended":31615,"noshow":5555,"user_cancel":7530,"unique_visitors":6854,"avg_daily_visitors":1002.2,"attendance_rate":70.4,"noshow_rate":12.4,"cancel_rate":16.8,"msu_att":15128,"ms_att":10310,"sa_att":6177,"msu_res":21333,"ms_res":14716,"sa_res":8849},{"month":"2026-12","days":2,"total_res":2453,"attended":1497,"noshow":203,"user_cancel":338,"unique_visitors":1211,"avg_daily_visitors":699.0,"attendance_rate":73.0,"noshow_rate":9.9,"cancel_rate":16.5,"msu_att":738,"ms_att":499,"sa_att":260,"msu_res":1169,"ms_res":866,"sa_res":418}],"day_of_week":[{"dow":0,"name":"Pazartesi","total_res":71290,"attended":50250,"avg_daily_visitors":1001.8,"avg_msu":460.6,"avg_ms":352.6,"avg_sa":234.0,"attendance_rate":70.5,"noshow_rate":9.3,"cancel_rate":18.8},{"dow":1,"name":"Salı","total_res":72025,"attended":51011,"avg_daily_visitors":1093.4,"avg_msu":541.8,"avg_ms":361.5,"avg_sa":233.0,"attendance_rate":70.8,"noshow_rate":9.7,"cancel_rate":18.9},{"dow":2,"name":"Çarşamba","total_res":72944,"attended":51415,"avg_daily_visitors":1070.2,"avg_msu":532.4,"avg_ms":356.6,"avg_sa":235.4,"attendance_rate":70.5,"noshow_rate":10.0,"cancel_rate":18.8},{"dow":3,"name":"Perşembe","total_res":70263,"attended":49492,"avg_daily_visitors":1052.4,"avg_msu":523.7,"avg_ms":356.1,"avg_sa":226.9,"attendance_rate":70.4,"noshow_rate":10.0,"cancel_rate":19.0},{"dow":4,"name":"Cuma","total_res":66375,"attended":46489,"avg_daily_visitors":1009.7,"avg_msu":507.9,"avg_ms":337.4,"avg_sa":217.7,"attendance_rate":70.0,"noshow_rate":10.4,"cancel_rate":19.0},{"dow":5,"name":"Cumartesi","total_res":66019,"attended":44818,"avg_daily_visitors":1021.7,"avg_msu":512.1,"avg_ms":342.7,"avg_sa":224.0,"attendance_rate":67.9,"noshow_rate":11.5,"cancel_rate":20.1},{"dow":6,"name":"Pazar","total_res":56828,"attended":38247,"avg_daily_visitors":906.1,"avg_msu":463.6,"avg_ms":297.1,"avg_sa":199.9,"attendance_rate":67.3,"noshow_rate":11.7,"cancel_rate":19.7}],"libraries":[{"code":"MŞU","name":"Mümine Şeremet Uyumayan Kütüphanesi","total_res":218059,"share_pct":45.7,"attended":151284,"unique_users":13423,"seats":258,"halls":4,"active_op_days":255,"avg_daily_visitors":506.5,"peak_daily_visitors":697,"peak_date":"2026-06-09","attendance_rate":69.4,"noshow_rate":10.5,"user_cancel_rate":19.2,"est_study_hours":1017530.0,"female_pct":53.5,"night_sessions_att":7564},{"code":"MS","name":"Mimar Sinan Kütüphanesi","total_res":156981,"share_pct":32.9,"attended":108994,"unique_users":9351,"seats":202,"halls":3,"active_op_days":282,"avg_daily_visitors":344.4,"peak_daily_visitors":472,"peak_date":"2026-09-21","attendance_rate":69.5,"noshow_rate":10.3,"user_cancel_rate":19.5,"est_study_hours":724424.0,"female_pct":60.3,"night_sessions_att":0},{"code":"SA","name":"Dr. Sadık Ahmet Kütüphanesi","total_res":101753,"share_pct":21.3,"attended":71838,"unique_users":6441,"seats":150,"halls":2,"active_op_days":282,"avg_daily_visitors":225.0,"peak_daily_visitors":335,"peak_date":"2026-04-06","attendance_rate":70.6,"noshow_rate":10.1,"user_cancel_rate":18.4,"est_study_hours":491999.0,"female_pct":60.6,"night_sessions_att":0}],"halls":[{"lib":"MŞU","salon":"ARAŞTIRMA SALONU [MŞU]","salon_short":"ARAŞTIRMA SALONU","total_res":161009,"attended":113295,"unique_users":11127,"seats":180,"attendance_rate":70.4,"noshow_rate":10.3,"cancel_rate":18.3,"avg_session_occ":122.3,"avg_occ_pct":67.9,"peak_session_occ":180,"peak_occ_pct":100.0,"top_seat_id":1,"top_seat_uses":838,"min_seat_uses":544,"avg_seat_uses":629.4,"seat_inequality_ratio":1.33},{"lib":"MS","salon":"ARAŞTIRMA SALONU [MS]","salon_short":"ARAŞTIRMA SALONU","total_res":135606,"attended":95015,"unique_users":8695,"seats":164,"attendance_rate":70.2,"noshow_rate":10.0,"cancel_rate":19.1,"avg_session_occ":149.6,"avg_occ_pct":91.2,"peak_session_occ":164,"peak_occ_pct":100.0,"top_seat_id":4,"top_seat_uses":659,"min_seat_uses":501,"avg_seat_uses":579.4,"seat_inequality_ratio":1.14},{"lib":"SA","salon":"1. KAT ARAŞTIRMA SALONU [SA]","salon_short":"1. KAT ARAŞTIRMA SALONU","total_res":50932,"attended":35470,"unique_users":4676,"seats":86,"attendance_rate":69.7,"noshow_rate":10.6,"cancel_rate":18.7,"avg_session_occ":40.3,"avg_occ_pct":46.9,"peak_session_occ":80,"peak_occ_pct":93.0,"top_seat_id":89,"top_seat_uses":646,"min_seat_uses":120,"avg_seat_uses":422.3,"seat_inequality_ratio":1.53},{"lib":"SA","salon":"ZEMİN KAT ARAŞTIRMA SALONU [SA]","salon_short":"ZEMİN KAT ARAŞTIRMA SALONU","total_res":50821,"attended":36368,"unique_users":4532,"seats":64,"attendance_rate":71.6,"noshow_rate":9.6,"cancel_rate":18.0,"avg_session_occ":55.3,"avg_occ_pct":86.4,"peak_session_occ":64,"peak_occ_pct":100.0,"top_seat_id":61,"top_seat_uses":684,"min_seat_uses":482,"avg_seat_uses":568.2,"seat_inequality_ratio":1.2},{"lib":"MŞU","salon":"ÇALIŞMA SALONU [MŞU]","salon_short":"ÇALIŞMA SALONU","total_res":39914,"attended":25986,"unique_users":6795,"seats":55,"attendance_rate":65.1,"noshow_rate":11.6,"cancel_rate":22.7,"avg_session_occ":34.7,"avg_occ_pct":63.1,"peak_session_occ":55,"peak_occ_pct":100.0,"top_seat_id":240,"top_seat_uses":652,"min_seat_uses":317,"avg_seat_uses":472.5,"seat_inequality_ratio":1.38},{"lib":"MŞU","salon":"BİLGİSAYAR SALONU [MŞU]","salon_short":"BİLGİSAYAR SALONU","total_res":17129,"attended":12003,"unique_users":2283,"seats":16,"attendance_rate":70.1,"noshow_rate":9.6,"cancel_rate":19.6,"avg_session_occ":8.6,"avg_occ_pct":53.8,"peak_session_occ":16,"peak_occ_pct":100.0,"top_seat_id":193,"top_seat_uses":888,"min_seat_uses":216,"avg_seat_uses":750.2,"seat_inequality_ratio":1.18},{"lib":"MS","salon":"BİLGİSAYAR SALONU [MS]","salon_short":"BİLGİSAYAR SALONU","total_res":16809,"attended":11030,"unique_users":2300,"seats":18,"attendance_rate":65.7,"noshow_rate":12.1,"cancel_rate":21.5,"avg_session_occ":6.7,"avg_occ_pct":37.2,"peak_session_occ":10,"peak_occ_pct":55.6,"top_seat_id":169,"top_seat_uses":783,"min_seat_uses":521,"avg_seat_uses":612.8,"seat_inequality_ratio":1.28},{"lib":"MS","salon":"TOPLANTI SALONU [MS]","salon_short":"TOPLANTI SALONU","total_res":4566,"attended":2949,"unique_users":1095,"seats":20,"attendance_rate":64.6,"noshow_rate":10.8,"cancel_rate":23.8,"avg_session_occ":16.3,"avg_occ_pct":81.5,"peak_session_occ":20,"peak_occ_pct":100.0,"top_seat_id":193,"top_seat_uses":164,"min_seat_uses":136,"avg_seat_uses":147.4,"seat_inequality_ratio":1.11},{"lib":"MŞU","salon":"TOPLANTI SALONU [MŞU]","salon_short":"TOPLANTI SALONU","total_res":7,"attended":0,"unique_users":0,"seats":7,"attendance_rate":0.0,"noshow_rate":0.0,"cancel_rate":100.0,"avg_session_occ":0,"avg_occ_pct":0.0,"peak_session_occ":0,"peak_occ_pct":0.0,"top_seat_id":null,"top_seat_uses":0,"min_seat_uses":0,"avg_seat_uses":0,"seat_inequality_ratio":0}],"seat_highlights":{"ARAŞTIRMA SALONU [MŞU]":{"total_seats":180,"median":621.5,"mean":629.4,"std":52.7,"top10":[{"seat":1,"count":838},{"seat":91,"count":822},{"seat":6,"count":805},{"seat":90,"count":760},{"seat":13,"count":748},{"seat":7,"count":742},{"seat":85,"count":741},{"seat":18,"count":734},{"seat":2,"count":730},{"seat":54,"count":726}],"bottom5":[{"seat":169,"count":556},{"seat":130,"count":554},{"seat":154,"count":551},{"seat":155,"count":545},{"seat":35,"count":544}]},"ARAŞTIRMA SALONU [MS]":{"total_seats":164,"median":577.5,"mean":579.4,"std":35.5,"top10":[{"seat":4,"count":659},{"seat":29,"count":658},{"seat":1,"count":658},{"seat":53,"count":657},{"seat":77,"count":656},{"seat":21,"count":655},{"seat":5,"count":653},{"seat":84,"count":648},{"seat":28,"count":644},{"seat":37,"count":644}],"bottom5":[{"seat":15,"count":519},{"seat":14,"count":514},{"seat":11,"count":507},{"seat":9,"count":506},{"seat":10,"count":501}]},"1. KAT ARAŞTIRMA SALONU [SA]":{"total_seats":84,"median":521.0,"mean":422.3,"std":195.9,"top10":[{"seat":89,"count":646},{"seat":88,"count":624},{"seat":97,"count":615},{"seat":92,"count":613},{"seat":96,"count":611},{"seat":103,"count":608},{"seat":93,"count":607},{"seat":85,"count":606},{"seat":80,"count":605},{"seat":115,"count":604}],"bottom5":[{"seat":131,"count":130},{"seat":130,"count":127},{"seat":123,"count":127},{"seat":129,"count":126},{"seat":136,"count":120}]},"ZEMİN KAT ARAŞTIRMA SALONU [SA]":{"total_seats":64,"median":548.5,"mean":568.2,"std":65.9,"top10":[{"seat":61,"count":684},{"seat":49,"count":679},{"seat":57,"count":678},{"seat":64,"count":677},{"seat":53,"count":675},{"seat":10,"count":666},{"seat":5,"count":663},{"seat":30,"count":661},{"seat":60,"count":661},{"seat":48,"count":648}],"bottom5":[{"seat":8,"count":492},{"seat":23,"count":492},{"seat":34,"count":488},{"seat":42,"count":487},{"seat":33,"count":482}]}},"session_buckets":[{"bucket":"Sabah / Gündüz (08:00-16:55)","total_res":207623,"attended":140238,"share_pct":43.5,"attendance_rate":67.5,"noshow_rate":12.5,"cancel_rate":19.0,"female_pct":62.7,"msu":49407,"ms":53594,"sa":37237},{"bucket":"Öğleden Sonra (12:00-17:55)","total_res":42103,"attended":28939,"share_pct":8.8,"attendance_rate":68.8,"noshow_rate":9.9,"cancel_rate":20.4,"female_pct":61.3,"msu":22740,"ms":5781,"sa":418},{"bucket":"Akşam (16:00-23:55)","total_res":217704,"attended":155375,"share_pct":45.7,"attendance_rate":71.5,"noshow_rate":8.6,"cancel_rate":19.2,"female_pct":53.3,"msu":71573,"ms":49619,"sa":34183},{"bucket":"Gece (00:00-07:00)","total_res":9363,"attended":7564,"share_pct":2.0,"attendance_rate":80.8,"noshow_rate":5.2,"cancel_rate":13.6,"female_pct":23.4,"msu":7564,"ms":0,"sa":0}],"top_sessions":[{"seans":"09:00 - 16:55","bucket":"Sabah / Gündüz (08:00-16:55)","dur_h":7.92,"total_res":126927,"attended":88538,"attendance_rate":69.8,"noshow_rate":11.4,"cancel_rate":18.1,"libs":["MS","SA"]},{"seans":"17:00 - 22:45","bucket":"Akşam (16:00-23:55)","dur_h":5.75,"total_res":114287,"attended":81511,"attendance_rate":71.5,"noshow_rate":8.6,"cancel_rate":19.4,"libs":["MS","SA"]},{"seans":"17:00 - 23:55","bucket":"Akşam (16:00-23:55)","dur_h":6.92,"total_res":77094,"attended":56445,"attendance_rate":73.3,"noshow_rate":7.9,"cancel_rate":17.9,"libs":["MŞU"]},{"seans":"08:00 - 16:55","bucket":"Sabah / Gündüz (08:00-16:55)","dur_h":8.92,"total_res":65933,"attended":43506,"attendance_rate":66.0,"noshow_rate":13.8,"cancel_rate":19.1,"libs":["MŞU"]},{"seans":"13:00 - 17:55","bucket":"Öğleden Sonra (12:00-17:55)","dur_h":4.92,"total_res":16187,"attended":11310,"attendance_rate":69.9,"noshow_rate":9.3,"cancel_rate":20.3,"libs":["MŞU"]},{"seans":"18:00 - 22:00","bucket":"Akşam (16:00-23:55)","dur_h":4.0,"total_res":13731,"attended":9022,"attendance_rate":65.7,"noshow_rate":10.7,"cancel_rate":23.1,"libs":["MŞU"]},{"seans":"12:00 - 16:55","bucket":"Öğleden Sonra (12:00-17:55)","dur_h":4.92,"total_res":9526,"attended":6521,"attendance_rate":68.5,"noshow_rate":9.3,"cancel_rate":20.6,"libs":["MŞU"]},{"seans":"00:00 - 07:00","bucket":"Gece (00:00-07:00)","dur_h":7.0,"total_res":8453,"attended":6821,"attendance_rate":80.7,"noshow_rate":5.2,"cancel_rate":13.7,"libs":["MŞU"]},{"seans":"08:00 - 12:55","bucket":"Sabah / Gündüz (08:00-16:55)","dur_h":4.92,"total_res":7445,"attended":4026,"attendance_rate":54.1,"noshow_rate":18.0,"cancel_rate":27.5,"libs":["MŞU"]},{"seans":"17:00 - 19:55","bucket":"Akşam (16:00-23:55)","dur_h":2.92,"total_res":4741,"attended":3412,"attendance_rate":72.0,"noshow_rate":8.9,"cancel_rate":18.5,"libs":["MŞU"]},{"seans":"14:00 - 16:55","bucket":"Öğleden Sonra (12:00-17:55)","dur_h":2.92,"total_res":4321,"attended":3156,"attendance_rate":73.1,"noshow_rate":9.3,"cancel_rate":16.8,"libs":["MŞU"]},{"seans":"20:00 - 23:55","bucket":"Akşam (16:00-23:55)","dur_h":3.92,"total_res":4063,"attended":2694,"attendance_rate":66.3,"noshow_rate":8.7,"cancel_rate":24.4,"libs":["MŞU"]},{"seans":"15:00 - 17:55","bucket":"Öğleden Sonra (12:00-17:55)","dur_h":2.92,"total_res":3929,"attended":2561,"attendance_rate":65.2,"noshow_rate":11.9,"cancel_rate":22.1,"libs":["MS","SA"]},{"seans":"18:00 - 22:45","bucket":"Akşam (16:00-23:55)","dur_h":4.75,"total_res":3317,"attended":2053,"attendance_rate":62.0,"noshow_rate":12.8,"cancel_rate":24.1,"libs":["MS","SA"]},{"seans":"12:00 - 14:55","bucket":"Öğleden Sonra (12:00-17:55)","dur_h":2.92,"total_res":2711,"attended":1716,"attendance_rate":63.3,"noshow_rate":13.9,"cancel_rate":21.9,"libs":["MS","SA"]}],"night_analysis":{"total_res":9363,"attended":7564,"unique_users":1826,"attendance_rate":80.8,"noshow_rate":5.2,"cancel_rate":13.6,"female_pct":23.4,"by_lib":{"MŞU":7564},"by_dow":[{"name":"Pazartesi","count":1018},{"name":"Salı","count":1105},{"name":"Çarşamba","count":1068},{"name":"Perşembe","count":1062},{"name":"Cuma","count":996},{"name":"Cumartesi","count":1174},{"name":"Pazar","count":1141}],"by_month":[{"month":"2026-02","count":1441},{"month":"2026-03","count":1949},{"month":"2026-04","count":898},{"month":"2026-05","count":638},{"month":"2026-06","count":685},{"month":"2026-07","count":465},{"month":"2026-08","count":522},{"month":"2026-09","count":102},{"month":"2026-10","count":345},{"month":"2026-11","count":495},{"month":"2026-12","count":24}]},"multi_session_day":{"total_user_days":289221,"one_session":250364,"two_sessions":35232,"three_plus_sessions":3625,"multi_session_pct":13.44,"max_sessions_in_day":6,"users_with_marathon_days":8471},"lead_time":[{"label":"Aynı Gün (0 gün)","total_res":250752,"share_pct":52.6,"attendance_rate":75.8,"noshow_rate":8.9,"cancel_rate":14.6},{"label":"1 Gün Önce","total_res":225637,"share_pct":47.4,"attendance_rate":63.0,"noshow_rate":11.9,"cancel_rate":24.1}],"checkin_timing":{"total_completed":331776,"exact_start_pct":64.5,"mid_session_pct":35.5,"median_mid_delay_min":114.8,"buckets":[{"label":"Tam Seans Başında (0 dk)","count":213938,"pct":64.5},{"label":"1–30 dk sonra","count":13905,"pct":4.2},{"label":"31–60 dk sonra","count":10058,"pct":3.0},{"label":"1–2 saat sonra","count":36728,"pct":11.1},{"label":"2–4 saat sonra","count":31922,"pct":9.6},{"label":"4+ saat sonra","count":25225,"pct":7.6}]},"penalties":{"total_penalties":49278,"noshow_penalties":49181,"break_penalties":97,"unique_penalized_users":14005,"pct_of_all_users_penalized":58.6,"max_penalties_single_user":51,"avg_penalties_per_penalized_user":3.52,"top10pct_penalized_users_share_of_penalties":39.2,"penalty_duration_days":[{"days":0,"count":1325},{"days":1,"count":47952}],"freq_buckets":[{"label":"1 Ceza","users":5953,"pct":42.5},{"label":"2 Ceza","users":2483,"pct":17.7},{"label":"3–5 Ceza","users":3057,"pct":21.8},{"label":"6–10 Ceza","users":1608,"pct":11.5},{"label":"11+ Ceza (Kronik)","users":904,"pct":6.5}],"users_returned_after_first_penalty":11577,"return_rate_after_first_penalty":82.7,"post_penalty_noshow_rate":10.9,"pre_penalty_noshow_rate":0.0,"staff_cancel_reasons":[{"reason":"Belirtilmemiş","count":3078},{"reason":"Üye Talebi / Kendi İsteği","count":400},{"reason":"Diğer","count":157},{"reason":"Yer / Salon Değişikliği","count":55},{"reason":"Sehven / Hatalı Rezervasyon","count":50},{"reason":"Yerinde Bulunmama / Gelmeme","count":46},{"reason":"Erken Çıkış","count":1}]},"loyalty":{"total_attended_users":21662,"mean_days_per_user":13.4,"median_days_per_user":4.0,"mean_sessions_per_user":15.3,"median_sessions_per_user":5.0,"max_days_single_user":236,"max_sessions_single_user":312,"max_streak_days":44,"users_with_14plus_streak":353,"users_with_30plus_streak":15,"pareto":[{"top_users_pct":1,"users_count":216,"visits_share_pct":10.3},{"top_users_pct":5,"users_count":1083,"visits_share_pct":33.5},{"top_users_pct":10,"users_count":2166,"visits_share_pct":51.3},{"top_users_pct":20,"users_count":4332,"visits_share_pct":71.6},{"top_users_pct":30,"users_count":6498,"visits_share_pct":82.7},{"top_users_pct":50,"users_count":10831,"visits_share_pct":93.3},{"top_users_pct":80,"users_count":17329,"visits_share_pct":98.7},{"top_users_pct":100,"users_count":21662,"visits_share_pct":100.0}],"tiers":[{"tier":"1 Gün (Tek Seferlik)","users":5391,"users_pct":24.9,"sessions":5992,"sessions_pct":1.8},{"tier":"2–5 Gün (Ara Sıra)","users":6516,"users_pct":30.1,"sessions":22608,"sessions_pct":6.8},{"tier":"6–15 Gün (Düzenli)","users":4496,"users_pct":20.8,"sessions":48222,"sessions_pct":14.5},{"tier":"16–40 Gün (Sık Ziyaretçi)","users":3234,"users_pct":14.9,"sessions":92777,"sessions_pct":27.9},{"tier":"41–100 Gün (Müdavim)","users":1790,"users_pct":8.3,"sessions":127371,"sessions_pct":38.4},{"tier":"101+ Gün (Süper Müdavim)","users":235,"users_pct":1.1,"sessions":35146,"sessions_pct":10.6}],"top10_anon":[{"rank":1,"anon_id":"Üye #1","unique_days":236,"total_sessions":302,"est_hours":2182.0,"max_streak":29,"fav_lib":"MS","libs_used":2},{"rank":2,"anon_id":"Üye #2","unique_days":227,"total_sessions":312,"est_hours":2141.0,"max_streak":35,"fav_lib":"MS","libs_used":2},{"rank":3,"anon_id":"Üye #3","unique_days":219,"total_sessions":234,"est_hours":1685.0,"max_streak":19,"fav_lib":"MŞU","libs_used":3},{"rank":4,"anon_id":"Üye #4","unique_days":201,"total_sessions":292,"est_hours":2045.0,"max_streak":22,"fav_lib":"MS","libs_used":2},{"rank":5,"anon_id":"Üye #5","unique_days":199,"total_sessions":202,"est_hours":1518.0,"max_streak":16,"fav_lib":"MŞU","libs_used":2},{"rank":6,"anon_id":"Üye #6","unique_days":194,"total_sessions":242,"est_hours":1679.0,"max_streak":26,"fav_lib":"MŞU","libs_used":2},{"rank":7,"anon_id":"Üye #7","unique_days":188,"total_sessions":221,"est_hours":1479.0,"max_streak":13,"fav_lib":"MŞU","libs_used":1},{"rank":8,"anon_id":"Üye #8","unique_days":186,"total_sessions":226,"est_hours":1510.0,"max_streak":24,"fav_lib":"MŞU","libs_used":3},{"rank":9,"anon_id":"Üye #9","unique_days":184,"total_sessions":198,"est_hours":1205.0,"max_streak":11,"fav_lib":"MŞU","libs_used":2},{"rank":10,"anon_id":"Üye #10","unique_days":181,"total_sessions":215,"est_hours":1210.0,"max_streak":24,"fav_lib":"MŞU","libs_used":1}]},"acquisition_cohorts":{"monthly_acquisition":[{"month":"2026-01","active_users":3,"new_users":3,"returning_users":0,"returning_pct":0.0},{"month":"2026-02","active_users":6418,"new_users":6418,"returning_users":0,"returning_pct":0.0},{"month":"2026-03","active_users":6534,"new_users":2507,"returning_users":4027,"returning_pct":61.6},{"month":"2026-04","active_users":7187,"new_users":2214,"returning_users":4973,"returning_pct":69.2},{"month":"2026-05","active_users":6180,"new_users":1187,"returning_users":4993,"returning_pct":80.8},{"month":"2026-06","active_users":6039,"new_users":1380,"returning_users":4659,"returning_pct":77.1},{"month":"2026-07","active_users":4640,"new_users":1764,"returning_users":2876,"returning_pct":62.0},{"month":"2026-08","active_users":5116,"new_users":1396,"returning_users":3720,"returning_pct":72.7},{"month":"2026-09","active_users":4770,"new_users":945,"returning_users":3825,"returning_pct":80.2},{"month":"2026-10","active_users":7174,"new_users":2260,"returning_users":4914,"returning_pct":68.5},{"month":"2026-11","active_users":6854,"new_users":1535,"returning_users":5319,"returning_pct":77.6},{"month":"2026-12","active_users":1211,"new_users":53,"returning_users":1158,"returning_pct":95.6}],"cohort_matrix":[{"cohort":"2026-02","size":6418,"retention":[100.0,62.7,59.3,51.3,43.9,20.6,23.7,25.3,32.2,29.8]},{"cohort":"2026-03","size":2507,"retention":[100.0,46.4,33.9,28.1,15.7,16.9,17.5,25.8,23.9]},{"cohort":"2026-04","size":2214,"retention":[100.0,38.4,32.9,17.5,16.0,15.5,22.5,18.6]},{"cohort":"2026-05","size":1187,"retention":[100.0,34.2,19.3,17.5,14.4,20.8,18.8]},{"cohort":"2026-06","size":1380,"retention":[100.0,39.4,27.6,20.4,18.5,17.1]},{"cohort":"2026-07","size":1764,"retention":[100.0,46.9,26.7,21.0,18.4]},{"cohort":"2026-08","size":1396,"retention":[100.0,35.2,25.4,21.5]},{"cohort":"2026-09","size":945,"retention":[100.0,50.5,33.9]},{"cohort":"2026-10","size":2260,"retention":[100.0,43.8]}]},"cross_library":{"combos":[{"combo":"MŞU","lib_count":1,"users":8633,"pct":39.9},{"combo":"MS","lib_count":1,"users":4359,"pct":20.1},{"combo":"SA","lib_count":1,"users":2505,"pct":11.6},{"combo":"MS + MŞU","lib_count":2,"users":2229,"pct":10.3},{"combo":"MS + MŞU + SA","lib_count":3,"users":1388,"pct":6.4},{"combo":"MS + SA","lib_count":2,"users":1375,"pct":6.3},{"combo":"MŞU + SA","lib_count":2,"users":1173,"pct":5.4}],"single_lib_pct":71.5,"multi_lib_pct":28.5,"all_three_pct":6.4,"msu_closure_spillover":{"closure_start":"2026-09-07","closure_end":"2026-10-03","closure_days":27,"pre_msu_active_users":2916,"migrated_any_count":805,"migrated_any_pct":27.6,"migrated_to_ms":550,"migrated_to_sa":385,"returned_to_msu_oct":935,"returned_to_msu_pct":32.1,"ms_daily_avg_before":344.5,"ms_daily_avg_during":426.4,"ms_change_pct":23.8,"sa_daily_avg_before":224.3,"sa_daily_avg_during":246.8,"sa_change_pct":10.0}},"demographics":{"gender_res":{"Kadın":271318,"Erkek":189944,"Belirtilmemiş":15179,"Tüzel Kişi":352},"gender_users":{"Kadın":12464,"Erkek":7986,"Belirtilmemiş":1203,"Tüzel Kişi":9},"gender_by_lib":[{"lib":"MŞU","kadin":78022,"erkek":67734,"kadin_pct":53.5,"erkek_pct":46.5},{"lib":"MS","kadin":63568,"erkek":41826,"kadin_pct":60.3,"erkek_pct":39.7},{"lib":"SA","kadin":42357,"erkek":27590,"kadin_pct":60.6,"erkek_pct":39.4}],"gender_behavior":[{"gender":"Kadın","total_res":271080,"unique_users":12464,"attendance_rate":67.9,"noshow_rate":10.8,"cancel_rate":20.5,"avg_days_per_user":13.0},{"gender":"Erkek","total_res":189790,"unique_users":7986,"attendance_rate":72.3,"noshow_rate":9.6,"cancel_rate":17.3,"avg_days_per_user":14.8}],"email_dist":[{"cat":"Gmail","users":18703,"pct":86.3},{"cat":"Hotmail / Outlook","users":1179,"pct":5.4},{"cat":"iCloud","users":936,"pct":4.3},{"cat":"Belirtilmemiş","users":544,"pct":2.5},{"cat":"Diğer","users":204,"pct":0.9},{"cat":"Üniversite (.edu)","users":50,"pct":0.2},{"cat":"Yahoo / Yandex","users":37,"pct":0.2},{"cat":"Kamu (.gov/.bel.tr)","users":9,"pct":0.0}],"top_edu_domains":[{"domain":"ogr.uludag.edu.tr","users":23},{"domain":"uludag.edu.tr","users":4},{"domain":"ogr.sakarya.edu.tr","users":3},{"domain":"mef.edu.tr","users":2},{"domain":"trabzon.edu.tr","users":2},{"domain":"ogr.dpu.edu.tr","users":1},{"domain":"ogr.iu.edu.tr","users":1},{"domain":"ozu.edu.tr","users":1},{"domain":"stu.adu.edu.tr","users":1},{"domain":"posta.pau.edu.tr","users":1}],"foreign_users":348,"foreign_users_pct":1.61,"foreign_res":6910,"veli_users":0,"veli_users_pct":0.0,"veli_res":0,"group_counts":{"STANDART ÜYE":476006,"PERSONEL":710,"ARAŞTIRMACI":73,"Belirtilmemiş":4}},"events":[{"date":"2026-01-16","end":"2026-02-01","title":"Pilot / Yumuşak Açılış Dönemi","type":"info","desc":"İlk 17 günde sistem test ve pilot aşamasında; 2 Şubat 2026 itibarıyla 3 kütüphanede tam kapasite operasyon başladı."},{"date":"2026-03-19","end":"2026-03-22","title":"Ramazan Bayramı Kapanışı","type":"holiday","desc":"4 gün boyunca tüm kütüphanelerde kayıt/ziyaret 0; arife günü yarı kapasiteye geriledikten sonra 23 Mart'ta hızla toparlandı."},{"date":"2026-04-05","end":"2026-04-15","title":"Bahar / Vize Zirvesi (Yılın Rekor Haftaları)","type":"peak","desc":"7 Nisan'da 1,438, 15 Nisan'da 1,432 ve 14 Nisan'da 1,429 tekil ziyaretçi ile yılın en yoğun günleri kaydedildi."},{"date":"2026-05-26","end":"2026-05-30","title":"Kurban Bayramı Kapanışı","type":"holiday","desc":"Bayram süresince tüm kütüphaneler kapalı kaldı; hemen ardından Haziran başı final/YKS hazırlık yoğunluğuyla MŞU 9 Haziran'da 697 kişiyle kendi rekorunu kırdı."},{"date":"2026-06-19","end":"2026-07-05","title":"YKS & Final Sonrası Sert Yaz Düşüşü","type":"drop","desc":"Haziran ortasında 1.250+ olan günlük tekil ziyaretçi sayısı, sınavların bitişiyle 500–650 bandına (-%50) gerileyip Temmuz ortasına kadar yaz platosunda seyretti."},{"date":"2026-09-07","end":"2026-10-03","title":"MŞU 27 Günlük Kapanış & Talep Kayması","type":"closure","desc":"MŞU 27 gün kapalı kaldı; önceki MŞU kullanıcılarının %27.6'i MS ve SA'ya kaydı (MS günlük ortalaması +%23.8 ile 21 Eylül'de 472 rekoruna ulaştı, SA +%10.0)."},{"date":"2026-10-28","end":"2026-11-02","title":"Sonbahar / Güz Vize Dönemi Yükselişi","type":"peak","desc":"MŞU'nun Ekim başında yeniden açılması ve güz vizeleriyle 28 Ekim'de 1,195 tekil ziyaretçi ile sonbahar zirvesi görüldü."}]};
+
+// Helpers
+const fmt = n => Math.round(n).toLocaleString('tr-TR');
+const fmtDec = (n, d=1) => Number(n).toLocaleString('tr-TR', {minimumFractionDigits: d, maximumFractionDigits: d});
+const AY = ["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
+const AY_FULL = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+const GUN = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+const fmtMonth = m => { const [y,mo] = m.split('-').map(Number); return `${AY[mo-1]} ${y}`; };
+const fmtDate = iso => { const [y,m,d] = iso.split('-').map(Number); return `${d} ${AY[m-1]} ${y}`; };
+
+const C = {
+  msu: '#2563eb', ms: '#ea580c', sa: '#059669',
+  rose: '#e11d48', amber: '#d97706', slate: '#64748b', violet: '#7c3aed'
+};
+
+// Theme toggle
+const themeBtn = document.getElementById('themeBtn');
+const charts = [];
+function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+function applyChartTheme() {
+  const dark = isDark();
+  const txt = dark ? '#94a3b8' : '#475569';
+  const grid = dark ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.07)';
+  Chart.defaults.color = txt;
+  Chart.defaults.borderColor = grid;
+  charts.forEach(ch => {
+    if (ch.options.scales) {
+      Object.values(ch.options.scales).forEach(sc => {
+        if (sc.ticks) sc.ticks.color = txt;
+        if (sc.grid) sc.grid.color = grid;
+      });
+    }
+    ch.update('none');
+  });
+  drawTS();
+}
+themeBtn.addEventListener('click', () => {
+  const next = isDark() ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  themeBtn.textContent = next === 'dark' ? '☀️ Açık' : '🌙 Koyu';
+  applyChartTheme();
+});
+
+// 1. HERO KPIs
+const ov = DATA.overview;
+const kpis = [
+  { label: 'Toplam Rezervasyon', val: fmt(ov.total_reservations), sub: `${fmt(ov.attended_reservations)} gerçekleşen oturum`, pill: `%${fmtDec(ov.attendance_rate)} Katılım`, pcls: 'pill-green' },
+  { label: 'Tekil Ziyaretçi', val: fmt(ov.unique_users_attended), sub: `Toplam ${fmt(ov.unique_users_all)} üye (${fmt(ov.never_attended_users)} hiç gelmemiş)`, pill: `${fmtDec(DATA.loyalty.mean_days_per_user)} ort. gün`, pcls: 'pill-blue' },
+  { label: 'Tahmini Çalışma Süresi', val: `${fmtDec(ov.est_total_study_hours/1e6, 2)}M sa`, sub: `${fmt(ov.est_total_study_hours)} saat (~255 yıl eşdeğeri)`, pill: `610 Koltuk`, pcls: 'pill-violet' },
+  { label: 'Günlük Ort. Ziyaretçi', val: fmt(ov.avg_daily_unique_visitors_op), sub: `Zirve: ${fmt(ov.peak_day_visitors)} kişi (${fmtDate(ov.peak_day_date)})`, pill: `${fmt(ov.avg_daily_reservations_op)} rez/gün`, pcls: 'pill-orange' },
+];
+document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
+  <div class="kpi">
+    <div class="kpi-label"><span>${k.label}</span><span class="pill ${k.pcls}">${k.pill}</span></div>
+    <div class="kpi-val num">${k.val}</div>
+    <div class="kpi-sub">${k.sub}</div>
+  </div>
+`).join('');
+
+// 2. FUNNEL
+const funnelItems = [
+  { label: 'Tamamlandı / Geldi', count: ov.attended_reservations, pct: ov.attended_reservations / ov.total_reservations * 100, color: C.sa },
+  { label: 'Üye İptali', count: ov.user_cancel_reservations, pct: ov.user_cancel_reservations / ov.total_reservations * 100, color: C.amber },
+  { label: 'Gelmedi / Geç Kaldı (Ceza)', count: ov.noshow_reservations, pct: ov.noshow_reservations / ov.total_reservations * 100, color: C.rose },
+  { label: 'Personel İptali', count: ov.staff_cancel_reservations, pct: ov.staff_cancel_reservations / ov.total_reservations * 100, color: C.slate },
+  { label: 'Bekleyen (2 Ara Aktif)', count: ov.pending_reservations, pct: ov.pending_reservations / ov.total_reservations * 100, color: C.msu },
+  { label: 'Mola Aşımı (Ceza)', count: ov.break_violation_reservations, pct: ov.break_violation_reservations / ov.total_reservations * 100, color: C.violet },
+];
+document.getElementById('funnelBox').innerHTML = funnelItems.map(it => `
+  <div class="funnel-row">
+    <div style="font-weight:600;font-size:13px;">${it.label}</div>
+    <div class="funnel-track">
+      <div class="funnel-bar" style="width:${Math.max(it.pct, 1.2)}%;background:${it.color};">
+        ${it.pct >= 8 ? '%' + fmtDec(it.pct, 1) : ''}
+      </div>
+    </div>
+    <div class="num" style="text-align:right;font-weight:700;font-size:13px;">${fmt(it.count)} <span style="color:var(--text-3);font-weight:500;">(%${fmtDec(it.pct, 1)})</span></div>
+  </div>
+`).join('');
+
+// Quick Facts
+const qf = [
+  ['İptaller Hariç Efektif No-Show', `%${fmtDec(ov.effective_noshow_rate_excl_cancel)}`, 'İptal edilmeyen her ~8 rezervasyondan 1\'i gelmiyor'],
+  ['Aynı Gün Çoklu Seans (Maraton)', `%${fmtDec(DATA.multi_session_day.multi_session_pct)}`, `${fmt(DATA.multi_session_day.users_with_marathon_days)} üye aynı gün 2+ seansa katılmış`],
+  ['En Yüksek Günlük Rezervasyon', fmt(ov.peak_day_res_count), `${fmtDate(ov.peak_day_res_date)} tarihinde kaydedildi`],
+  ['En Uzun Kesintisiz Seri', `${DATA.loyalty.max_streak_days} gün`, `30+ gün kesintisiz gelen ${DATA.loyalty.users_with_30plus_streak} üye var`],
+  ['En Çok Gelinen Tekil Gün (Üye)', `${DATA.loyalty.max_days_single_user} gün`, `Toplam ${DATA.loyalty.max_sessions_single_user} oturum ile yıllık rekor`],
+];
+document.getElementById('quickFacts').innerHTML = qf.map(([k, v, s]) => `
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--surface-2);border-radius:9px;gap:10px;">
+    <div><div style="font-weight:600;font-size:13px;">${k}</div><div style="font-size:11.5px;color:var(--text-3);">${s}</div></div>
+    <div class="num" style="font-weight:800;font-size:16px;color:var(--msu);white-space:nowrap;">${v}</div>
+  </div>
+`).join('');
+
+// 3. INTERACTIVE SVG TIME SERIES
+const tsDays = DATA.daily_series.map(r => {
+  const [y,m,d] = r[0].split('-').map(Number);
+  return {
+    iso: r[0], date: new Date(y, m-1, d),
+    vis: { msu: r[1], ms: r[2], sa: r[3], tot: r[4] },
+    res: { msu: r[5], ms: r[6], sa: r[7], tot: r[8] },
+    ns: r[9], cn: r[10]
+  };
+});
+const tsSeries = [
+  { key: 'msu', name: 'Mümine Şeremet Uyumayan [MŞU]', short: 'MŞU', color: C.msu },
+  { key: 'ms', name: 'Mimar Sinan [MS]', short: 'MS', color: C.ms },
+  { key: 'sa', name: 'Dr. Sadık Ahmet [SA]', short: 'SA', color: C.sa },
+];
+let tsState = { metric: 'vis', mode: 'raw', kind: 'lib', on: { msu: true, ms: true, sa: true } };
+
+// Legend buttons
+const tsLegend = document.getElementById('tsLegend');
+tsLegend.innerHTML = tsSeries.map(s => `
+  <button data-k="${s.key}" aria-pressed="true"><span class="sw" style="background:${s.color}"></span>${s.short}</button>
+`).join('');
+tsLegend.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const k = b.dataset.k;
+  const activeCount = Object.values(tsState.on).filter(Boolean).length;
+  if (tsState.on[k] && activeCount === 1) return;
+  tsState.on[k] = !tsState.on[k];
+  b.setAttribute('aria-pressed', tsState.on[k]);
+  drawTS();
+});
+
+[['tsMetric', 'metric'], ['tsMode', 'mode'], ['tsKind', 'kind']].forEach(([id, prop]) => {
+  document.getElementById(id).addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    tsState[prop] = b.dataset.v;
+    [...e.currentTarget.children].forEach(x => x.setAttribute('aria-pressed', x === b));
+    tsLegend.style.display = tsState.kind === 'lib' ? 'flex' : 'none';
+    drawTS();
+  });
+});
+
+function ma7(arr) {
+  return arr.map((_, i) => {
+    const start = Math.max(0, i - 6);
+    let sum = 0, cnt = 0;
+    for (let j = start; j <= i; j++) { sum += arr[j]; cnt++; }
+    return sum / cnt;
+  });
+}
+
+const NS = 'http://www.w3.org/2000/svg';
+const svgEl = (t, a = {}, p) => {
+  const n = document.createElementNS(NS, t);
+  for (const [k, v] of Object.entries(a)) n.setAttribute(k, v);
+  if (p) p.appendChild(n);
+  return n;
+};
+const tsSvg = document.getElementById('ts-svg');
+const tip = document.getElementById('tip');
+
+function drawTS() {
+  tsSvg.innerHTML = '';
+  const W = 1240, H = 420, M = { t: 18, r: 18, b: 32, l: 50 };
+  const pw = W - M.l - M.r, ph = H - M.t - M.b;
+  const n = tsDays.length;
+  const x = i => M.l + (i / (n - 1)) * pw;
+
+  const activeSeries = tsState.kind === 'tot'
+    ? [{ key: 'tot', name: 'Toplam (3 Kütüphane)', short: 'Toplam', color: C.msu }]
+    : tsSeries.filter(s => tsState.on[s.key]);
+
+  const seriesVals = activeSeries.map(s => {
+    const raw = tsDays.map(d => d[tsState.metric][s.key]);
+    return { ...s, vals: tsState.mode === 'ma' ? ma7(raw) : raw };
+  });
+
+  const maxV = Math.max(100, ...seriesVals.flatMap(s => s.vals));
+  const step = maxV > 2000 ? 500 : maxV > 1000 ? 250 : maxV > 500 ? 150 : 100;
+  const yMax = Math.ceil(maxV / step) * step;
+  const y = v => M.t + ph - (v / yMax) * ph;
+
+  // Weekend bands
+  const bgG = svgEl('g', {}, tsSvg);
+  const dx = pw / (n - 1);
+  tsDays.forEach((d, i) => {
+    const dw = d.date.getDay();
+    if (dw === 0 || dw === 6) {
+      svgEl('rect', { x: x(i) - dx / 2, y: M.t, width: dx, height: ph, fill: 'var(--weekend)' }, bgG);
+    }
+  });
+
+  // Highlight MŞU closure band (Sep 7 - Oct 3)
+  const cStart = tsDays.findIndex(d => d.iso === '2026-09-07');
+  const cEnd = tsDays.findIndex(d => d.iso === '2026-10-03');
+  if (cStart >= 0 && cEnd >= 0) {
+    svgEl('rect', {
+      x: x(cStart), y: M.t, width: x(cEnd) - x(cStart), height: ph,
+      fill: isDark() ? 'rgba(234,88,12,0.12)' : 'rgba(234,88,12,0.08)'
+    }, bgG);
+    const lbl = svgEl('text', {
+      x: (x(cStart) + x(cEnd)) / 2, y: M.t + 14, 'text-anchor': 'middle',
+      fill: C.ms, 'font-size': '10.5', 'font-weight': '700'
+    }, bgG);
+    lbl.textContent = 'MŞU Kapalı (27 gün)';
+  }
+
+  // Grid & Y ticks
+  const gridG = svgEl('g', { class: 'tick' }, tsSvg);
+  const gridStroke = isDark() ? '#1e293b' : '#e2e8f0';
+  for (let v = 0; v <= yMax; v += step) {
+    const yy = y(v);
+    svgEl('line', { x1: M.l, x2: W - M.r, y1: yy, y2: yy, stroke: gridStroke, 'stroke-width': 1 }, gridG);
+    const t = svgEl('text', { x: M.l - 8, y: yy + 4, 'text-anchor': 'end' }, gridG);
+    t.textContent = fmt(v);
+  }
+
+  // X ticks (1st of each month)
+  tsDays.forEach((d, i) => {
+    if (d.date.getDate() === 1) {
+      const xx = x(i);
+      svgEl('line', { x1: xx, x2: xx, y1: M.t + ph, y2: M.t + ph + 5, stroke: gridStroke }, gridG);
+      const t = svgEl('text', { x: xx, y: M.t + ph + 20, 'text-anchor': 'middle' }, gridG);
+      t.textContent = AY[d.date.getMonth()];
+    }
+  });
+
+  // Lines
+  const lineG = svgEl('g', {}, tsSvg);
+  seriesVals.forEach(s => {
+    const dStr = s.vals.map((v, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+    if (tsState.kind === 'tot') {
+      svgEl('path', {
+        d: `${dStr} L${x(n-1).toFixed(1)},${(M.t+ph).toFixed(1)} L${x(0).toFixed(1)},${(M.t+ph).toFixed(1)} Z`,
+        fill: C.msu, opacity: isDark() ? '0.16' : '0.1'
+      }, lineG);
+    }
+    svgEl('path', {
+      d: dStr, fill: 'none', stroke: s.color,
+      'stroke-width': tsState.mode === 'ma' ? 2.4 : 1.7,
+      'stroke-linejoin': 'round'
+    }, lineG);
+  });
+
+  // Hover guide
+  const guide = svgEl('line', { y1: M.t, y2: M.t + ph, stroke: isDark() ? '#475569' : '#94a3b8', 'stroke-dasharray': '3,3', visibility: 'hidden' }, tsSvg);
+  const dots = seriesVals.map(s => svgEl('circle', { r: 4, fill: s.color, stroke: 'var(--surface)', 'stroke-width': 2, visibility: 'hidden' }, tsSvg));
+
+  const overlay = svgEl('rect', { x: M.l, y: M.t, width: pw, height: ph, fill: 'transparent', style: 'cursor:crosshair' }, tsSvg);
+  overlay.addEventListener('mousemove', e => {
+    const rect = tsSvg.getBoundingClientRect();
+    const sx = (e.clientX - rect.left) / rect.width * W;
+    const idx = Math.max(0, Math.min(n - 1, Math.round((sx - M.l) / pw * (n - 1))));
+    const d = tsDays[idx];
+    const gx = x(idx);
+    guide.setAttribute('x1', gx); guide.setAttribute('x2', gx); guide.setAttribute('visibility', 'visible');
+    seriesVals.forEach((s, si) => {
+      dots[si].setAttribute('cx', gx);
+      dots[si].setAttribute('cy', y(s.vals[idx]));
+      dots[si].setAttribute('visibility', 'visible');
+    });
+    const metricLbl = tsState.metric === 'vis' ? 'Tekil Ziyaretçi' : 'Rezervasyon';
+    let rowsHtml = tsSeries.map(s => {
+      const v = d[tsState.metric][s.key];
+      return `<div class="r"><span><span class="sw" style="background:${s.color}"></span>${s.short}</span><b>${fmt(v)}</b></div>`;
+    }).join('');
+    rowsHtml += `<div class="r t"><span>Toplam (${metricLbl})</span><b>${fmt(d[tsState.metric].tot)}</b></div>`;
+    rowsHtml += `<div class="r" style="font-size:11.5px;color:var(--text-3);"><span>İptal / No-Show</span><span>${fmt(d.cn)} / ${fmt(d.ns)}</span></div>`;
+    tip.innerHTML = `<div class="d">${fmtDate(d.iso)} (${GUN[d.date.getDay()]})</div>${rowsHtml}`;
+    tip.style.display = 'block';
+    const tx = Math.min(window.innerWidth - 245, e.clientX + 16);
+    const ty = Math.max(12, e.clientY - 40);
+    tip.style.left = tx + 'px'; tip.style.top = ty + 'px';
+  });
+  overlay.addEventListener('mouseleave', () => {
+    guide.setAttribute('visibility', 'hidden');
+    dots.forEach(c => c.setAttribute('visibility', 'hidden'));
+    tip.style.display = 'none';
+  });
+}
+drawTS();
+
+// Events cards
+const evBadge = { info: ['Pilot', 'pill-blue'], holiday: ['Bayram', 'pill-amber'], peak: ['Zirve', 'pill-green'], drop: ['Düşüş', 'pill-rose'], closure: ['Kapanış', 'pill-orange'] };
+document.getElementById('eventsGrid').innerHTML = DATA.events.map(ev => {
+  const [lbl, cls] = evBadge[ev.type] || ['Olay', 'pill-blue'];
+  return `
+    <div class="ev-card">
+      <div class="ev-date"><span>${fmtDate(ev.date)}${ev.end !== ev.date ? ' – ' + fmtDate(ev.end) : ''}</span><span class="pill ${cls}">${lbl}</span></div>
+      <div class="ev-title">${ev.title}</div>
+      <p class="ev-desc">${ev.desc}</p>
+    </div>
+  `;
+}).join('');
+
+// 4. MONTHLY CHART (exclude Jan pilot & Dec 2 partial from rate line distortion? Show all but clearly labeled!)
+const mData = DATA.monthly.filter(m => m.month >= '2026-02' && m.month <= '2026-11');
+charts.push(new Chart(document.getElementById('monthlyChart'), {
+  type: 'bar',
+  data: {
+    labels: mData.map(m => fmtMonth(m.month)),
+    datasets: [
+      { label: 'MŞU', data: mData.map(m => m.msu_att), backgroundColor: C.msu, stack: 's', borderRadius: 3 },
+      { label: 'MS', data: mData.map(m => m.ms_att), backgroundColor: C.ms, stack: 's', borderRadius: 3 },
+      { label: 'SA', data: mData.map(m => m.sa_att), backgroundColor: C.sa, stack: 's', borderRadius: 3 },
+      { label: 'Katılım Oranı (%)', data: mData.map(m => m.attendance_rate), type: 'line', yAxisID: 'y1', borderColor: C.violet, backgroundColor: C.violet, tension: 0.3, pointRadius: 4, borderWidth: 2.5 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    scales: {
+      x: { stacked: true },
+      y: { stacked: true, title: { display: true, text: 'Gerçekleşen Oturum' } },
+      y1: { position: 'right', min: 55, max: 80, grid: { drawOnChartArea: false }, title: { display: true, text: 'Katılım (%)' } }
+    }
+  }
+}));
+
+// 5. DAY OF WEEK CHART
+const dow = DATA.day_of_week;
+charts.push(new Chart(document.getElementById('dowChart'), {
+  type: 'bar',
+  data: {
+    labels: dow.map(d => d.name),
+    datasets: [
+      { label: 'Ort. Günlük Ziyaretçi', data: dow.map(d => d.avg_daily_visitors), backgroundColor: dow.map(d => d.dow >= 5 ? 'rgba(37,99,235,0.45)' : C.msu), borderRadius: 6 },
+      { label: 'No-Show Oranı (%)', data: dow.map(d => d.noshow_rate), type: 'line', yAxisID: 'y1', borderColor: C.rose, backgroundColor: C.rose, tension: 0.25, pointRadius: 4, borderWidth: 2.5 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    scales: {
+      y: { min: 700, title: { display: true, text: 'Ort. Ziyaretçi / Gün' } },
+      y1: { position: 'right', min: 7, max: 14, grid: { drawOnChartArea: false }, title: { display: true, text: 'No-Show (%)' } }
+    }
+  }
+}));
+
+// 6. LIBRARY CARDS
+const libColors = { 'MŞU': C.msu, 'MS': C.ms, 'SA': C.sa };
+document.getElementById('libCards').innerHTML = DATA.libraries.map(l => `
+  <div class="card" style="border-top:4px solid ${libColors[l.code]};">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="pill" style="background:${libColors[l.code]}20;color:${libColors[l.code]};">${l.code} • %${fmtDec(l.share_pct)} Pay</span>
+      <span style="font-size:12px;color:var(--text-3);">${l.halls} Salon • ${l.seats} Koltuk</span>
+    </div>
+    <h3 style="margin-top:10px;">${l.name}</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;">
+      <div style="background:var(--surface-2);padding:10px;border-radius:9px;">
+        <div style="font-size:11.5px;color:var(--text-3);">Toplam Rezervasyon</div>
+        <div class="num" style="font-size:20px;font-weight:800;">${fmt(l.total_res)}</div>
+      </div>
+      <div style="background:var(--surface-2);padding:10px;border-radius:9px;">
+        <div style="font-size:11.5px;color:var(--text-3);">Tekil Ziyaretçi</div>
+        <div class="num" style="font-size:20px;font-weight:800;">${fmt(l.unique_users)}</div>
+      </div>
+      <div style="background:var(--surface-2);padding:10px;border-radius:9px;">
+        <div style="font-size:11.5px;color:var(--text-3);">Günlük Ort. / Rekor</div>
+        <div class="num" style="font-size:16px;font-weight:800;">${fmt(l.avg_daily_visitors)} / ${fmt(l.peak_daily_visitors)}</div>
+        <div style="font-size:11px;color:var(--text-3);">${fmtDate(l.peak_date)}</div>
+      </div>
+      <div style="background:var(--surface-2);padding:10px;border-radius:9px;">
+        <div style="font-size:11.5px;color:var(--text-3);">Katılım / No-Show</div>
+        <div class="num" style="font-size:16px;font-weight:800;">%${fmtDec(l.attendance_rate)} / %${fmtDec(l.noshow_rate)}</div>
+        <div style="font-size:11px;color:var(--text-3);">Kadın: %${fmtDec(l.female_pct)}</div>
+      </div>
+    </div>
+  </div>
+`).join('');
+
+// 7. HALL TABLE
+document.getElementById('hallTable').innerHTML = `
+  <thead>
+    <tr>
+      <th>Salon</th><th>Kütüphane</th><th>Koltuk</th><th>Rezervasyon</th><th>Katılım</th><th>No-Show</th><th>Ort. Doluluk</th><th>Zirve Doluluk</th><th>En Popüler Koltuk</th>
+    </tr>
+  </thead>
+  <tbody>
+    ${DATA.halls.map(h => {
+      const occColor = h.avg_occ_pct >= 80 ? C.rose : h.avg_occ_pct >= 60 ? C.amber : C.sa;
+      return `<tr>
+        <td><b>${h.salon_short}</b></td>
+        <td><span class="pill" style="background:${libColors[h.lib]}20;color:${libColors[h.lib]};">${h.lib}</span></td>
+        <td>${h.seats}</td>
+        <td>${fmt(h.total_res)}</td>
+        <td>%${fmtDec(h.attendance_rate)}</td>
+        <td>%${fmtDec(h.noshow_rate)}</td>
+        <td>
+          <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;">
+            <span class="bar-bg" style="width:64px;"><span class="bar-fill" style="width:${Math.min(100, h.avg_occ_pct)}%;background:${occColor};"></span></span>
+            <b>%${fmtDec(h.avg_occ_pct)}</b>
+          </div>
+        </td>
+        <td>%${fmtDec(h.peak_occ_pct)}</td>
+        <td>${h.top_seat_id !== null ? `#${h.top_seat_id} (${fmt(h.top_seat_uses)} kez)` : '—'}</td>
+      </tr>`;
+    }).join('')}
+  </tbody>
+`;
+
+// 8. SEAT POPULARITY CHART (interactive hall switcher)
+const seatHallNames = Object.keys(DATA.seat_highlights);
+const seatHallShort = {
+  'ARAŞTIRMA SALONU [MŞU]': 'MŞU Araştırma',
+  'ARAŞTIRMA SALONU [MS]': 'MS Araştırma',
+  '1. KAT ARAŞTIRMA SALONU [SA]': 'SA 1. Kat',
+  'ZEMİN KAT ARAŞTIRMA SALONU [SA]': 'SA Zemin Kat'
+};
+const seatHallSeg = document.getElementById('seatHallSeg');
+seatHallSeg.innerHTML = seatHallNames.map((n, i) => `<button data-h="${n}" aria-pressed="${i === 0}">${seatHallShort[n]}</button>`).join('');
+
+let seatChart = new Chart(document.getElementById('seatChart'), {
+  type: 'bar',
+  data: { labels: [], datasets: [{ label: 'Gerçekleşen Kullanım', data: [], backgroundColor: [], borderRadius: 5 }] },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: { y: { beginAtZero: true, title: { display: true, text: 'Kullanım Sayısı' } } }
+  }
+});
+charts.push(seatChart);
+
+function updateSeatChart(hName) {
+  const sh = DATA.seat_highlights[hName];
+  const items = [...sh.top10.map(x => ({...x, type: 'top'})), ...sh.bottom5.map(x => ({...x, type: 'bot'}))];
+  seatChart.data.labels = items.map(x => `Koltuk #${x.seat}`);
+  seatChart.data.datasets[0].data = items.map(x => x.count);
+  seatChart.data.datasets[0].backgroundColor = items.map(x => x.type === 'top' ? C.msu : C.rose);
+  seatChart.update();
+}
+updateSeatChart(seatHallNames[0]);
+seatHallSeg.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  [...seatHallSeg.children].forEach(x => x.setAttribute('aria-pressed', x === b));
+  updateSeatChart(b.dataset.h);
+});
+
+// 9. SESSION BUCKETS CHART
+const sb = DATA.session_buckets;
+charts.push(new Chart(document.getElementById('bucketChart'), {
+  type: 'bar',
+  data: {
+    labels: sb.map(x => x.bucket.split(' (')[0]),
+    datasets: [
+      { label: 'Katılım (%)', data: sb.map(x => x.attendance_rate), backgroundColor: C.sa, borderRadius: 5 },
+      { label: 'No-Show (%)', data: sb.map(x => x.noshow_rate), backgroundColor: C.rose, borderRadius: 5 },
+      { label: 'Kadın Oranı (%)', data: sb.map(x => x.female_pct), backgroundColor: C.violet, borderRadius: 5 },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: { y: { max: 100, title: { display: true, text: 'Oran (%)' } } }
+  }
+}));
+
+// 10. NIGHT SESSION BY DOW
+const nd = DATA.night_analysis.by_dow;
+charts.push(new Chart(document.getElementById('nightDowChart'), {
+  type: 'bar',
+  data: {
+    labels: nd.map(x => x.name),
+    datasets: [{ label: 'Gece Oturumu (MŞU)', data: nd.map(x => x.count), backgroundColor: '#4f46e5', borderRadius: 6 }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: { y: { beginAtZero: true, title: { display: true, text: 'Gerçekleşen Gece Oturumu' } } }
+  }
+}));
+
+// 11. CHECKIN TIMING CHART
+const ck = DATA.checkin_timing.buckets;
+charts.push(new Chart(document.getElementById('checkinChart'), {
+  type: 'bar',
+  data: {
+    labels: ck.map(x => x.label),
+    datasets: [{ label: 'Pay (%)', data: ck.map(x => x.pct), backgroundColor: [C.sa, C.msu, C.msu, C.amber, C.amber, C.ms], borderRadius: 5 }]
+  },
+  options: {
+    indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: { x: { title: { display: true, text: 'Tamamlanan Oturum Payı (%)' } } }
+  }
+}));
+
+// 12. TOP SESSIONS TABLE
+document.getElementById('topSessionsTable').innerHTML = `
+  <thead><tr><th>Seans</th><th>Süre</th><th>Rezervasyon</th><th>Katılım</th><th>No-Show</th></tr></thead>
+  <tbody>
+    ${DATA.top_sessions.slice(0, 10).map(s => `
+      <tr>
+        <td class="mono" style="font-weight:600;">${s.seans}</td>
+        <td>${fmtDec(s.dur_h, 1)} sa</td>
+        <td>${fmt(s.total_res)}</td>
+        <td><b>%${fmtDec(s.attendance_rate)}</b></td>
+        <td style="color:${s.noshow_rate >= 12 ? C.rose : 'inherit'}">%${fmtDec(s.noshow_rate)}</td>
+      </tr>
+    `).join('')}
+  </tbody>
+`;
+
+// 13. LEAD TIME CHART
+const lt = DATA.lead_time;
+charts.push(new Chart(document.getElementById('leadTimeChart'), {
+  type: 'bar',
+  data: {
+    labels: lt.map(x => `${x.label} (%${fmtDec(x.share_pct)})`),
+    datasets: [
+      { label: 'Katılım (%)', data: lt.map(x => x.attendance_rate), backgroundColor: C.sa, borderRadius: 6 },
+      { label: 'Üye İptali (%)', data: lt.map(x => x.cancel_rate), backgroundColor: C.amber, borderRadius: 6 },
+      { label: 'No-Show (%)', data: lt.map(x => x.noshow_rate), backgroundColor: C.rose, borderRadius: 6 },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: { y: { max: 85, title: { display: true, text: 'Oran (%)' } } }
+  }
+}));
+
+// 14. PENALTY FREQ CHART
+const pf = DATA.penalties.freq_buckets;
+charts.push(new Chart(document.getElementById('penFreqChart'), {
+  type: 'bar',
+  data: {
+    labels: pf.map(x => x.label),
+    datasets: [{ label: 'Üye Sayısı', data: pf.map(x => x.users), backgroundColor: [C.amber, C.amber, C.ms, C.rose, '#9f1239'], borderRadius: 6 }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: { y: { beginAtZero: true, title: { display: true, text: 'Cezalı Üye Sayısı' } } }
+  }
+}));
+
+// Penalty insights
+const pen = DATA.penalties;
+const pItems = [
+  ['En Az 1 Ceza Alan Üye Oranı', `%${fmtDec(pen.pct_of_all_users_penalized)}`, `${fmt(pen.unique_penalized_users)} üye yıl içinde en az 1 kez ceza aldı`],
+  ['İlk Ceza Sonrası Geri Dönüş', `%${fmtDec(pen.return_rate_after_first_penalty)}`, `Cezalıların ${fmt(pen.users_returned_after_first_penalty)}'i rezervasyon yapmaya devam etti`],
+  ['Ceza Sonrası Tekrar No-Show', `%${fmtDec(pen.post_penalty_noshow_rate)}`, 'Sabit 1 günlük ceza tekrarlayan no-show\'u tek başına sıfırlamıyor'],
+  ['Ceza Süresi Standardı', '1 Gün (%97,3)', '47.952 ceza ertesi gün sonuna kadar, 1.325 ceza aynı gün sonuna kadar'],
+  ['Kronik Ceza Yoğunlaşması', `%${fmtDec(pen.top10pct_penalized_users_share_of_penalties)}`, `En çok ceza alan %10'luk kesim cezaların ~%40'ını oluşturuyor (rekor: ${pen.max_penalties_single_user})`],
+];
+document.getElementById('penaltyInsights').innerHTML = pItems.map(([k, v, s]) => `
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--surface-2);border-radius:9px;gap:10px;">
+    <div><div style="font-weight:600;font-size:13px;">${k}</div><div style="font-size:11.5px;color:var(--text-3);">${s}</div></div>
+    <div class="num" style="font-weight:800;font-size:15.5px;color:var(--rose);white-space:nowrap;">${v}</div>
+  </div>
+`).join('');
+
+// 15. STAFF CANCEL REASONS
+const scr = DATA.penalties.staff_cancel_reasons.filter(x => x.reason !== 'Belirtilmemiş');
+charts.push(new Chart(document.getElementById('staffCancelChart'), {
+  type: 'bar',
+  data: {
+    labels: scr.map(x => x.reason),
+    datasets: [{ label: 'İptal Sayısı', data: scr.map(x => x.count), backgroundColor: C.slate, borderRadius: 5 }]
+  },
+  options: {
+    indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } }
+  }
+}));
+
+// 16. LOYALTY TIERS CHART
+const tiers = DATA.loyalty.tiers;
+charts.push(new Chart(document.getElementById('loyaltyChart'), {
+  type: 'bar',
+  data: {
+    labels: tiers.map(t => t.tier.split(' (')[0]),
+    datasets: [
+      { label: 'Üye Payı (%)', data: tiers.map(t => t.users_pct), backgroundColor: 'rgba(37,99,235,0.45)', borderRadius: 5 },
+      { label: 'Oturum Payı (%)', data: tiers.map(t => t.sessions_pct), backgroundColor: C.msu, borderRadius: 5 },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: { y: { title: { display: true, text: 'Pay (%)' } } }
+  }
+}));
+
+// 17. TOP 10 ANONYMIZED POWER USERS TABLE
+document.getElementById('topUsersTable').innerHTML = `
+  <thead><tr><th>Anonim Üye</th><th>Farklı Gün</th><th>Oturum</th><th>Tahm. Saat</th><th>En Uzun Seri</th><th>Favori</th></tr></thead>
+  <tbody>
+    ${DATA.loyalty.top10_anon.map(u => `
+      <tr>
+        <td><b>${u.anon_id}</b></td>
+        <td><b>${u.unique_days}</b></td>
+        <td>${u.total_sessions}</td>
+        <td>${fmt(u.est_hours)} sa</td>
+        <td>${u.max_streak} gün</td>
+        <td><span class="pill" style="background:${libColors[u.fav_lib]}20;color:${libColors[u.fav_lib]};">${u.fav_lib}</span></td>
+      </tr>
+    `).join('')}
+  </tbody>
+`;
+
+// 18. MSU CLOSURE SPILLOVER SPOTLIGHT
+const sp = DATA.cross_library.msu_closure_spillover;
+document.getElementById('spillGrid').innerHTML = [
+  ['Önceki Aktif MŞU Üyesi', fmt(sp.pre_msu_active_users), '10 Ağu – 6 Eyl arası gelen'],
+  ['Diğer Kütüphanelere Kayan', `${fmt(sp.migrated_any_count)} (%${fmtDec(sp.migrated_any_pct)})`, `MS: ${fmt(sp.migrated_to_ms)} • SA: ${fmt(sp.migrated_to_sa)} üye`],
+  ['Mimar Sinan Yük Artışı', `+%${fmtDec(sp.ms_change_pct)}`, `${fmt(sp.ms_daily_avg_before)} → ${fmt(sp.ms_daily_avg_during)} kişi/gün`],
+  ['Dr. Sadık Ahmet Artışı', `+%${fmtDec(sp.sa_change_pct)}`, `${fmt(sp.sa_daily_avg_before)} → ${fmt(sp.sa_daily_avg_during)} kişi/gün`],
+].map(([k, v, s]) => `
+  <div class="spill-stat">
+    <div class="k">${k}</div>
+    <div class="v num">${v}</div>
+    <div class="s">${s}</div>
+  </div>
+`).join('');
+
+// 19. ACQUISITION CHART
+const acq = DATA.acquisition_cohorts.monthly_acquisition.filter(x => x.month >= '2026-02' && x.month <= '2026-11');
+charts.push(new Chart(document.getElementById('acqChart'), {
+  type: 'bar',
+  data: {
+    labels: acq.map(x => fmtMonth(x.month)),
+    datasets: [
+      { label: 'Geri Dönen Üye', data: acq.map(x => x.returning_users), backgroundColor: C.msu, stack: 'a', borderRadius: 3 },
+      { label: 'İlk Kez Gelen Yeni Üye', data: acq.map(x => x.new_users), backgroundColor: C.sa, stack: 'a', borderRadius: 3 },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: { x: { stacked: true }, y: { stacked: true, title: { display: true, text: 'Aylık Aktif Tekil Üye' } } }
+  }
+}));
+
+// 20. CROSS LIBRARY CHART
+const cl = DATA.cross_library.combos;
+charts.push(new Chart(document.getElementById('crossLibChart'), {
+  type: 'doughnut',
+  data: {
+    labels: cl.map(x => `${x.combo} (%${fmtDec(x.pct)})`),
+    datasets: [{ data: cl.map(x => x.users), backgroundColor: [C.msu, C.ms, C.sa, '#6366f1', '#ec4899', '#f59e0b', '#14b8a6'], borderWidth: 0 }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, cutout: '55%',
+    plugins: { legend: { position: 'right', labels: { boxWidth: 12, font: { size: 12 } } } }
+  }
+}));
+
+// 21. COHORT RETENTION HEATMAP
+const cm = DATA.acquisition_cohorts.cohort_matrix;
+const maxCols = Math.max(...cm.map(r => r.retention.length));
+let hmHtml = `<thead><tr><th>Kohort (İlk Ay)</th><th>Yeni Üye</th>${Array.from({length: maxCols}, (_, i) => `<th>Ay +${i}</th>`).join('')}</tr></thead><tbody>`;
+cm.forEach(r => {
+  hmHtml += `<tr><td>${fmtMonth(r.cohort)}</td><td class="num">${fmt(r.size)}</td>`;
+  for (let i = 0; i < maxCols; i++) {
+    if (i < r.retention.length) {
+      const val = r.retention[i];
+      const alpha = i === 0 ? 0.85 : Math.min(0.82, Math.max(0.08, val / 65));
+      const textCol = alpha > 0.48 ? '#ffffff' : 'var(--text)';
+      hmHtml += `<td><div class="hm-cell" style="background:rgba(37,99,235,${alpha.toFixed(2)});color:${textCol};padding:4px 0;">%${fmtDec(val, 0)}</div></td>`;
+    } else {
+      hmHtml += `<td style="color:var(--text-3);">—</td>`;
+    }
+  }
+  hmHtml += `</tr>`;
+});
+hmHtml += '</tbody>';
+document.getElementById('cohortTable').innerHTML = hmHtml;
+
+// 22. GENDER BY LIBRARY
+const gl = DATA.demographics.gender_by_lib;
+charts.push(new Chart(document.getElementById('genderLibChart'), {
+  type: 'bar',
+  data: {
+    labels: gl.map(x => x.lib),
+    datasets: [
+      { label: 'Kadın (%)', data: gl.map(x => x.kadin_pct), backgroundColor: '#ec4899', stack: 'g', borderRadius: 4 },
+      { label: 'Erkek (%)', data: gl.map(x => x.erkek_pct), backgroundColor: C.msu, stack: 'g', borderRadius: 4 },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: { x: { stacked: true }, y: { stacked: true, max: 100 } }
+  }
+}));
+
+// 23. GENDER BEHAVIOR
+const gb = DATA.demographics.gender_behavior;
+charts.push(new Chart(document.getElementById('genderBehChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Katılım (%)', 'Üye İptali (%)', 'No-Show (%)'],
+    datasets: [
+      { label: 'Kadın', data: [gb[0].attendance_rate, gb[0].cancel_rate, gb[0].noshow_rate], backgroundColor: '#ec4899', borderRadius: 5 },
+      { label: 'Erkek', data: [gb[1].attendance_rate, gb[1].cancel_rate, gb[1].noshow_rate], backgroundColor: C.msu, borderRadius: 5 },
+    ]
+  },
+  options: { responsive: true, maintainAspectRatio: false, scales: { y: { max: 85 } } }
+}));
+
+// 24. DEMOGRAPHICS FACTS
+const dm = DATA.demographics;
+const gmailPct = (dm.email_dist.find(x => x.cat === 'Gmail') || {pct:0}).pct;
+const eduUsers = (dm.email_dist.find(x => x.cat === 'Üniversite (.edu)') || {users:0}).users;
+const dfacts = [
+  ['Kadın / Erkek Tekil Üye', `${fmt(dm.gender_users['Kadın']||0)} / ${fmt(dm.gender_users['Erkek']||0)}`, 'Bilinen cinsiyette %61,0 Kadın, %39,0 Erkek'],
+  ['Yabancı Uyruklu (99 TC)', `${fmt(dm.foreign_users)} üye`, `%${fmtDec(dm.foreign_users_pct, 2)} pay • ${fmt(dm.foreign_res)} rezervasyon`],
+  ['Veli Kayıtlı (18 Yaş Altı)', `${fmt(dm.veli_users)} üye`, `%${fmtDec(dm.veli_users_pct, 2)} pay • ${fmt(dm.veli_res)} rezervasyon`],
+  ['E-posta Profili', `%${fmtDec(gmailPct)} Gmail`, `${fmt(eduUsers)} üye doğrudan .edu.tr (ağırlıklı Uludağ Üni.) kullanıyor`],
+  ['Üye Grubu', '%99,8 Standart Üye', `Personel: ${fmt(dm.group_counts['PERSONEL']||0)} • Araştırmacı: ${fmt(dm.group_counts['ARAŞTIRMACI']||0)} rez.`],
+];
+document.getElementById('demoFacts').innerHTML = dfacts.map(([k, v, s]) => `
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 11px;background:var(--surface-2);border-radius:9px;gap:8px;">
+    <div><div style="font-weight:600;font-size:12.5px;">${k}</div><div style="font-size:11px;color:var(--text-3);">${s}</div></div>
+    <div class="num" style="font-weight:700;font-size:13px;color:var(--msu);white-space:nowrap;">${v}</div>
+  </div>
+`).join('');
+
+applyChartTheme();
+</script>
+</body>
+</html>
